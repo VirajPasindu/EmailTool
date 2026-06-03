@@ -120,7 +120,7 @@ namespace EmailTool
             this.lblArea.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(60)))), ((int)(((byte)(100)))));
             this.lblArea.Location = new System.Drawing.Point(20, 88);
             this.lblArea.Name = "lblArea";
-            this.lblArea.Size = new System.Drawing.Size(40, 17);
+            this.lblArea.Size = new System.Drawing.Size(58, 25);
             this.lblArea.TabIndex = 0;
             this.lblArea.Text = "Area:";
             // 
@@ -131,7 +131,7 @@ namespace EmailTool
             this.lblBillCycle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(60)))), ((int)(((byte)(100)))));
             this.lblBillCycle.Location = new System.Drawing.Point(320, 88);
             this.lblBillCycle.Name = "lblBillCycle";
-            this.lblBillCycle.Size = new System.Drawing.Size(77, 17);
+
             this.lblBillCycle.TabIndex = 2;
             this.lblBillCycle.Text = "Bill Month:";
             // 
@@ -142,7 +142,7 @@ namespace EmailTool
             this.lblTo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(60)))), ((int)(((byte)(100)))));
             this.lblTo.Location = new System.Drawing.Point(12, 137);
             this.lblTo.Name = "lblTo";
-            this.lblTo.Size = new System.Drawing.Size(105, 17);
+            this.lblTo.Size = new System.Drawing.Size(148, 25);
             this.lblTo.TabIndex = 6;
             this.lblTo.Text = "Bill PDF Folder:";
             // 
@@ -153,7 +153,7 @@ namespace EmailTool
             this.lblCC.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(60)))), ((int)(((byte)(100)))));
             this.lblCC.Location = new System.Drawing.Point(21, 184);
             this.lblCC.Name = "lblCC";
-            this.lblCC.Size = new System.Drawing.Size(28, 17);
+            this.lblCC.Size = new System.Drawing.Size(40, 25);
             this.lblCC.TabIndex = 8;
             this.lblCC.Text = "CC:";
             // 
@@ -164,7 +164,7 @@ namespace EmailTool
             this.lblSubject.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(60)))), ((int)(((byte)(100)))));
             this.lblSubject.Location = new System.Drawing.Point(20, 225);
             this.lblSubject.Name = "lblSubject";
-            this.lblSubject.Size = new System.Drawing.Size(57, 17);
+            this.lblSubject.Size = new System.Drawing.Size(83, 25);
             this.lblSubject.TabIndex = 10;
             this.lblSubject.Text = "Subject:";
             // 
@@ -175,7 +175,7 @@ namespace EmailTool
             this.lblBody.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(60)))), ((int)(((byte)(100)))));
             this.lblBody.Location = new System.Drawing.Point(427, 375);
             this.lblBody.Name = "lblBody";
-            this.lblBody.Size = new System.Drawing.Size(100, 17);
+            this.lblBody.Size = new System.Drawing.Size(144, 25);
             this.lblBody.TabIndex = 12;
             this.lblBody.Text = "Message Body:";
             // 
@@ -186,7 +186,7 @@ namespace EmailTool
             this.lblAttach.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(60)))), ((int)(((byte)(100)))));
             this.lblAttach.Location = new System.Drawing.Point(429, 317);
             this.lblAttach.Name = "lblAttach";
-            this.lblAttach.Size = new System.Drawing.Size(84, 17);
+            this.lblAttach.Size = new System.Drawing.Size(120, 25);
             this.lblAttach.TabIndex = 14;
             this.lblAttach.Text = "Attachment:";
             // 
@@ -198,7 +198,7 @@ namespace EmailTool
             this.txtTo.Location = new System.Drawing.Point(394, 133);
             this.txtTo.Name = "txtTo";
             this.txtTo.ReadOnly = true;
-            this.txtTo.Size = new System.Drawing.Size(430, 23);
+            this.txtTo.Size = new System.Drawing.Size(430, 31);
             this.txtTo.TabIndex = 7;
             // 
             // txtCC
@@ -208,7 +208,7 @@ namespace EmailTool
             this.txtCC.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.txtCC.Location = new System.Drawing.Point(100, 178);
             this.txtCC.Name = "txtCC";
-            this.txtCC.Size = new System.Drawing.Size(430, 23);
+            this.txtCC.Size = new System.Drawing.Size(430, 31);
             this.txtCC.TabIndex = 9;
             // 
             // txtSubject
@@ -218,7 +218,7 @@ namespace EmailTool
             this.txtSubject.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.txtSubject.Location = new System.Drawing.Point(100, 225);
             this.txtSubject.Name = "txtSubject";
-            this.txtSubject.Size = new System.Drawing.Size(430, 23);
+            this.txtSubject.Size = new System.Drawing.Size(430, 31);
             this.txtSubject.TabIndex = 11;
             // 
             // txtBody
@@ -240,7 +240,7 @@ namespace EmailTool
             this.txtAttachment.Location = new System.Drawing.Point(544, 313);
             this.txtAttachment.Name = "txtAttachment";
             this.txtAttachment.ReadOnly = true;
-            this.txtAttachment.Size = new System.Drawing.Size(430, 23);
+            this.txtAttachment.Size = new System.Drawing.Size(430, 31);
             this.txtAttachment.TabIndex = 15;
             // 
             // cmbArea
@@ -250,8 +250,9 @@ namespace EmailTool
             this.cmbArea.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.cmbArea.Location = new System.Drawing.Point(100, 86);
             this.cmbArea.Name = "cmbArea";
-            this.cmbArea.Size = new System.Drawing.Size(200, 23);
+            this.cmbArea.Size = new System.Drawing.Size(200, 33);
             this.cmbArea.TabIndex = 1;
+           
             // 
             // cmbBillCycle
             // 
@@ -260,7 +261,7 @@ namespace EmailTool
             this.cmbBillCycle.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.cmbBillCycle.Location = new System.Drawing.Point(410, 86);
             this.cmbBillCycle.Name = "cmbBillCycle";
-            this.cmbBillCycle.Size = new System.Drawing.Size(120, 23);
+            this.cmbBillCycle.Size = new System.Drawing.Size(120, 33);
             this.cmbBillCycle.TabIndex = 3;
             // 
             // btnBrowse
@@ -315,7 +316,7 @@ namespace EmailTool
             this.label1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(60)))), ((int)(((byte)(100)))));
             this.label1.Location = new System.Drawing.Point(96, 272);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(144, 17);
+            this.label1.Size = new System.Drawing.Size(208, 25);
             this.label1.TabIndex = 21;
             this.label1.Text = "Add Extra Attachment";
             // 
@@ -326,7 +327,7 @@ namespace EmailTool
             this.label2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(80)))), ((int)(((byte)(160)))));
             this.label2.Location = new System.Drawing.Point(20, 375);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(319, 17);
+            this.label2.Size = new System.Drawing.Size(452, 25);
             this.label2.TabIndex = 24;
             this.label2.Text = "Details of (For any queries or difficulties Contact.)";
             // 
@@ -337,7 +338,7 @@ namespace EmailTool
             this.label3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(60)))), ((int)(((byte)(70)))), ((int)(((byte)(90)))));
             this.label3.Location = new System.Drawing.Point(21, 415);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(81, 15);
+            this.label3.Size = new System.Drawing.Size(124, 25);
             this.label3.TabIndex = 25;
             this.label3.Text = "Email Address";
             // 
@@ -348,7 +349,7 @@ namespace EmailTool
             this.textBox1.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.textBox1.Location = new System.Drawing.Point(138, 412);
             this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(257, 23);
+            this.textBox1.Size = new System.Drawing.Size(257, 31);
             this.textBox1.TabIndex = 26;
             // 
             // label4
@@ -358,7 +359,7 @@ namespace EmailTool
             this.label4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(60)))), ((int)(((byte)(70)))), ((int)(((byte)(90)))));
             this.label4.Location = new System.Drawing.Point(21, 458);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(65, 15);
+            this.label4.Size = new System.Drawing.Size(97, 25);
             this.label4.TabIndex = 27;
             this.label4.Text = "Telephone ";
             // 
@@ -369,7 +370,7 @@ namespace EmailTool
             this.textBox2.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.textBox2.Location = new System.Drawing.Point(138, 455);
             this.textBox2.Name = "textBox2";
-            this.textBox2.Size = new System.Drawing.Size(228, 23);
+            this.textBox2.Size = new System.Drawing.Size(228, 31);
             this.textBox2.TabIndex = 28;
             // 
             // label5
@@ -379,7 +380,7 @@ namespace EmailTool
             this.label5.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(60)))), ((int)(((byte)(70)))), ((int)(((byte)(90)))));
             this.label5.Location = new System.Drawing.Point(20, 505);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(118, 15);
+            this.label5.Size = new System.Drawing.Size(179, 25);
             this.label5.TabIndex = 29;
             this.label5.Text = "Error Log Folder Path";
             // 
@@ -390,7 +391,7 @@ namespace EmailTool
             this.textBox3.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.textBox3.Location = new System.Drawing.Point(385, 503);
             this.textBox3.Name = "textBox3";
-            this.textBox3.Size = new System.Drawing.Size(394, 23);
+            this.textBox3.Size = new System.Drawing.Size(394, 31);
             this.textBox3.TabIndex = 31;
             // 
             // button2
@@ -445,7 +446,7 @@ namespace EmailTool
             this.rbSendCustomer.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.rbSendCustomer.Location = new System.Drawing.Point(0, 0);
             this.rbSendCustomer.Name = "rbSendCustomer";
-            this.rbSendCustomer.Size = new System.Drawing.Size(122, 19);
+            this.rbSendCustomer.Size = new System.Drawing.Size(182, 29);
             this.rbSendCustomer.TabIndex = 35;
             this.rbSendCustomer.TabStop = true;
             this.rbSendCustomer.Text = "Send To Customer";
@@ -457,7 +458,7 @@ namespace EmailTool
             this.rbTesting.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.rbTesting.Location = new System.Drawing.Point(175, 1);
             this.rbTesting.Name = "rbTesting";
-            this.rbTesting.Size = new System.Drawing.Size(63, 19);
+            this.rbTesting.Size = new System.Drawing.Size(92, 29);
             this.rbTesting.TabIndex = 36;
             this.rbTesting.Text = "Testing";
             this.rbTesting.UseVisualStyleBackColor = true;
@@ -476,7 +477,7 @@ namespace EmailTool
             this.txtTestMail.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.txtTestMail.Location = new System.Drawing.Point(310, 552);
             this.txtTestMail.Name = "txtTestMail";
-            this.txtTestMail.Size = new System.Drawing.Size(220, 23);
+            this.txtTestMail.Size = new System.Drawing.Size(220, 31);
             this.txtTestMail.TabIndex = 0;
             // 
             // panelSendMode
@@ -495,7 +496,7 @@ namespace EmailTool
             this.radioButton2.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.radioButton2.Location = new System.Drawing.Point(0, 28);
             this.radioButton2.Name = "radioButton2";
-            this.radioButton2.Size = new System.Drawing.Size(42, 19);
+            this.radioButton2.Size = new System.Drawing.Size(62, 29);
             this.radioButton2.TabIndex = 23;
             this.radioButton2.TabStop = true;
             this.radioButton2.Text = "Yes";
@@ -507,7 +508,7 @@ namespace EmailTool
             this.radioButton1.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.radioButton1.Location = new System.Drawing.Point(0, 0);
             this.radioButton1.Name = "radioButton1";
-            this.radioButton1.Size = new System.Drawing.Size(41, 19);
+            this.radioButton1.Size = new System.Drawing.Size(61, 29);
             this.radioButton1.TabIndex = 22;
             this.radioButton1.TabStop = true;
             this.radioButton1.Text = "No";
@@ -548,7 +549,7 @@ namespace EmailTool
             this.lblAppTitle.ForeColor = System.Drawing.Color.White;
             this.lblAppTitle.Location = new System.Drawing.Point(18, 8);
             this.lblAppTitle.Name = "lblAppTitle";
-            this.lblAppTitle.Size = new System.Drawing.Size(466, 28);
+            this.lblAppTitle.Size = new System.Drawing.Size(690, 41);
             this.lblAppTitle.TabIndex = 0;
             this.lblAppTitle.Text = "Email Message (Bulk sending) > EDisconnection";
             // 
@@ -559,7 +560,7 @@ namespace EmailTool
             this.lblAppSubtitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(180)))), ((int)(((byte)(210)))), ((int)(((byte)(240)))));
             this.lblAppSubtitle.Location = new System.Drawing.Point(22, 40);
             this.lblAppSubtitle.Name = "lblAppSubtitle";
-            this.lblAppSubtitle.Size = new System.Drawing.Size(196, 15);
+            this.lblAppSubtitle.Size = new System.Drawing.Size(281, 23);
             this.lblAppSubtitle.TabIndex = 1;
             this.lblAppSubtitle.Text = "Professional Bill Distribution System";
             // 

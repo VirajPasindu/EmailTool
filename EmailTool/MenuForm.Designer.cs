@@ -52,10 +52,9 @@ namespace EmailTool
             this.tableLayoutCards.SuspendLayout();
             this.panelLogin.SuspendLayout();
             this.SuspendLayout();
-
-            // ─────────────────────────────────────────────────
+            // 
             // panelHeader
-            // ─────────────────────────────────────────────────
+            // 
             this.panelHeader.BackColor = System.Drawing.Color.White;
             this.panelHeader.Controls.Add(this.lblDateValue);
             this.panelHeader.Controls.Add(this.lblDate);
@@ -67,8 +66,9 @@ namespace EmailTool
             this.panelHeader.Padding = new System.Windows.Forms.Padding(0, 0, 16, 0);
             this.panelHeader.Size = new System.Drawing.Size(693, 55);
             this.panelHeader.TabIndex = 0;
-
+            // 
             // lblDateValue
+            // 
             this.lblDateValue.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.lblDateValue.AutoSize = true;
             this.lblDateValue.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
@@ -78,8 +78,9 @@ namespace EmailTool
             this.lblDateValue.Size = new System.Drawing.Size(84, 15);
             this.lblDateValue.TabIndex = 3;
             this.lblDateValue.Text = "dd MMM yyyy";
-
+            // 
             // lblDate
+            // 
             this.lblDate.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.lblDate.AutoSize = true;
             this.lblDate.Font = new System.Drawing.Font("Segoe UI", 9F);
@@ -90,8 +91,9 @@ namespace EmailTool
             this.lblDate.Size = new System.Drawing.Size(31, 15);
             this.lblDate.TabIndex = 2;
             this.lblDate.Text = "Date";
-
+            // 
             // lblTitle
+            // 
             this.lblTitle.AutoSize = true;
             this.lblTitle.Font = new System.Drawing.Font("Segoe UI Semibold", 15F, System.Drawing.FontStyle.Bold);
             this.lblTitle.ForeColor = System.Drawing.Color.FromArgb(22, 97, 214);
@@ -101,11 +103,10 @@ namespace EmailTool
             this.lblTitle.Size = new System.Drawing.Size(111, 28);
             this.lblTitle.TabIndex = 0;
             this.lblTitle.Text = "CommHub";
-
-            // ─────────────────────────────────────────────────
+            // 
             // panelSidebar
-            // ─────────────────────────────────────────────────
-            this.panelSidebar.BackColor = System.Drawing.Color.FromArgb(34, 40, 49);
+            // 
+            this.panelSidebar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(34)))), ((int)(((byte)(40)))), ((int)(((byte)(49)))));
             this.panelSidebar.Controls.Add(this.btnLogout);
             this.panelSidebar.Controls.Add(this.btnOrdineryBill);
             this.panelSidebar.Controls.Add(this.btnBulkBill);
@@ -132,7 +133,8 @@ namespace EmailTool
             this.btnBulkBill.Click += new System.EventHandler(this.btnBulkBill_Click);
 
             // btnOrdineryBill
-            this.btnOrdineryBill.BackColor = System.Drawing.Color.FromArgb(49, 58, 70);
+            // 
+            this.btnOrdineryBill.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(49)))), ((int)(((byte)(58)))), ((int)(((byte)(70)))));
             this.btnOrdineryBill.FlatAppearance.BorderSize = 0;
             this.btnOrdineryBill.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnOrdineryBill.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
@@ -164,8 +166,8 @@ namespace EmailTool
 
             // ─────────────────────────────────────────────────
             // panelContent
-            // ─────────────────────────────────────────────────
-            this.panelContent.BackColor = System.Drawing.Color.FromArgb(243, 246, 251);
+            // 
+            this.panelContent.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(243)))), ((int)(((byte)(246)))), ((int)(((byte)(251)))));
             this.panelContent.Controls.Add(this.panelEmailBulkMenu);
             this.panelContent.Controls.Add(this.lblComingSoon);
             this.panelContent.Controls.Add(this.tableLayoutCards);
@@ -178,10 +180,9 @@ namespace EmailTool
             this.panelContent.Padding = new System.Windows.Forms.Padding(16, 12, 16, 13);
             this.panelContent.Size = new System.Drawing.Size(546, 374);
             this.panelContent.TabIndex = 2;
-
-            // ─────────────────────────────────────────────────
+            // 
             // panelEmailBulkMenu
-            // ─────────────────────────────────────────────────
+            // 
             this.panelEmailBulkMenu.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.panelEmailBulkMenu.BackColor = System.Drawing.Color.White;
             this.panelEmailBulkMenu.Controls.Add(this.btnBackToCards);
@@ -253,6 +254,7 @@ namespace EmailTool
             this.btnMenuAdhocBilling.Click += new System.EventHandler(this.btnSolarMail_Click);
 
             // btnBackToCards
+            // 
             this.btnBackToCards.FlatAppearance.BorderColor = System.Drawing.Color.Gainsboro;
             this.btnBackToCards.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnBackToCards.Font = new System.Drawing.Font("Segoe UI", 9F);
@@ -265,10 +267,65 @@ namespace EmailTool
             this.btnBackToCards.Text = "Back";
             this.btnBackToCards.UseVisualStyleBackColor = true;
             this.btnBackToCards.Click += new System.EventHandler(this.btnBackToCards_Click);
-
-            // ─────────────────────────────────────────────────
+            // 
+            // btnMenuAdhocBilling
+            // 
+            this.btnMenuAdhocBilling.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(49)))), ((int)(((byte)(58)))), ((int)(((byte)(70)))));
+            this.btnMenuAdhocBilling.FlatAppearance.BorderSize = 0;
+            this.btnMenuAdhocBilling.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnMenuAdhocBilling.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.btnMenuAdhocBilling.ForeColor = System.Drawing.Color.White;
+            this.btnMenuAdhocBilling.Location = new System.Drawing.Point(24, 234);
+            this.btnMenuAdhocBilling.Name = "btnMenuAdhocBilling";
+            this.btnMenuAdhocBilling.Size = new System.Drawing.Size(340, 50);
+            this.btnMenuAdhocBilling.TabIndex = 3;
+            this.btnMenuAdhocBilling.Text = "Adhoc Emails";
+            this.btnMenuAdhocBilling.UseVisualStyleBackColor = false;
+            this.btnMenuAdhocBilling.Click += new System.EventHandler(this.btnSolarMail_Click);
+            // 
+            // btnMenuEBilling
+            // 
+            this.btnMenuEBilling.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(22)))), ((int)(((byte)(97)))), ((int)(((byte)(214)))));
+            this.btnMenuEBilling.FlatAppearance.BorderSize = 0;
+            this.btnMenuEBilling.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnMenuEBilling.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.btnMenuEBilling.ForeColor = System.Drawing.Color.White;
+            this.btnMenuEBilling.Location = new System.Drawing.Point(24, 169);
+            this.btnMenuEBilling.Name = "btnMenuEBilling";
+            this.btnMenuEBilling.Size = new System.Drawing.Size(340, 50);
+            this.btnMenuEBilling.TabIndex = 2;
+            this.btnMenuEBilling.Text = "EBill";
+            this.btnMenuEBilling.UseVisualStyleBackColor = false;
+            this.btnMenuEBilling.Click += new System.EventHandler(this.btnEBillMail_Click);
+            // 
+            // btnMenuEDisconnection
+            // 
+            this.btnMenuEDisconnection.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(153)))), ((int)(((byte)(102)))));
+            this.btnMenuEDisconnection.FlatAppearance.BorderSize = 0;
+            this.btnMenuEDisconnection.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnMenuEDisconnection.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.btnMenuEDisconnection.ForeColor = System.Drawing.Color.White;
+            this.btnMenuEDisconnection.Location = new System.Drawing.Point(24, 104);
+            this.btnMenuEDisconnection.Name = "btnMenuEDisconnection";
+            this.btnMenuEDisconnection.Size = new System.Drawing.Size(340, 50);
+            this.btnMenuEDisconnection.TabIndex = 1;
+            this.btnMenuEDisconnection.Text = "EDisconnection";
+            this.btnMenuEDisconnection.UseVisualStyleBackColor = false;
+            this.btnMenuEDisconnection.Click += new System.EventHandler(this.btnEDisconnectionMail_Click);
+            // 
+            // lblBulkMenuTitle
+            // 
+            this.lblBulkMenuTitle.AutoSize = true;
+            this.lblBulkMenuTitle.Font = new System.Drawing.Font("Segoe UI Semibold", 11F, System.Drawing.FontStyle.Bold);
+            this.lblBulkMenuTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(34)))), ((int)(((byte)(40)))), ((int)(((byte)(49)))));
+            this.lblBulkMenuTitle.Location = new System.Drawing.Point(18, 24);
+            this.lblBulkMenuTitle.Name = "lblBulkMenuTitle";
+            this.lblBulkMenuTitle.Size = new System.Drawing.Size(310, 30);
+            this.lblBulkMenuTitle.TabIndex = 0;
+            this.lblBulkMenuTitle.Text = "Email Message (Bulk Sending)";
+            // 
             // lblComingSoon
-            // ─────────────────────────────────────────────────
+            // 
             this.lblComingSoon.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.lblComingSoon.AutoSize = true;
             this.lblComingSoon.Font = new System.Drawing.Font("Segoe UI Semibold", 16F, System.Drawing.FontStyle.Bold);
@@ -280,11 +337,12 @@ namespace EmailTool
             this.lblComingSoon.TabIndex = 2;
             this.lblComingSoon.Text = "Coming Soon...";
             this.lblComingSoon.Visible = false;
-
-            // ─────────────────────────────────────────────────
+            // 
             // tableLayoutCards
-            // ─────────────────────────────────────────────────
-            this.tableLayoutCards.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
+            // 
+            this.tableLayoutCards.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.tableLayoutCards.ColumnCount = 2;
             this.tableLayoutCards.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.tableLayoutCards.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
@@ -301,8 +359,9 @@ namespace EmailTool
             this.tableLayoutCards.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.tableLayoutCards.Size = new System.Drawing.Size(514, 316);
             this.tableLayoutCards.TabIndex = 1;
-
+            // 
             // btnEmailBulk
+            // 
             this.btnEmailBulk.BackColor = System.Drawing.Color.White;
             this.btnEmailBulk.Dock = System.Windows.Forms.DockStyle.Fill;
             this.btnEmailBulk.FlatAppearance.BorderColor = System.Drawing.Color.Silver;
@@ -351,6 +410,7 @@ namespace EmailTool
             this.btnEmailIndividual.Click += new System.EventHandler(this.btnEmailIndividual_Click);
 
             // btnSmsIndividual
+            // 
             this.btnSmsIndividual.BackColor = System.Drawing.Color.White;
             this.btnSmsIndividual.Dock = System.Windows.Forms.DockStyle.Fill;
             this.btnSmsIndividual.FlatAppearance.BorderColor = System.Drawing.Color.Silver;
@@ -365,10 +425,9 @@ namespace EmailTool
             this.btnSmsIndividual.Text = "SMS Bulk Sending";
             this.btnSmsIndividual.UseVisualStyleBackColor = false;
             this.btnSmsIndividual.Click += new System.EventHandler(this.btnSmsIndividual_Click);
-
-            // ─────────────────────────────────────────────────
+            // 
             // lblContentHint
-            // ─────────────────────────────────────────────────
+            // 
             this.lblContentHint.AutoSize = true;
             this.lblContentHint.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.lblContentHint.ForeColor = System.Drawing.Color.DimGray;
@@ -378,10 +437,9 @@ namespace EmailTool
             this.lblContentHint.Size = new System.Drawing.Size(175, 15);
             this.lblContentHint.TabIndex = 0;
             this.lblContentHint.Text = "Choose a workflow to continue.";
-
-            // ─────────────────────────────────────────────────
+            // 
             // panelLogin
-            // ─────────────────────────────────────────────────
+            // 
             this.panelLogin.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.panelLogin.BackColor = System.Drawing.Color.White;
             this.panelLogin.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
@@ -449,8 +507,50 @@ namespace EmailTool
             this.btnLogin.Text = "Login";
             this.btnLogin.UseVisualStyleBackColor = true;
             this.btnLogin.Click += new System.EventHandler(this.btnLogin_Click);
-
-            // ─────────────────────────────────────────────────
+            // 
+            // txtLoginPassword
+            // 
+            this.txtLoginPassword.Location = new System.Drawing.Point(30, 156);
+            this.txtLoginPassword.Name = "txtLoginPassword";
+            this.txtLoginPassword.Size = new System.Drawing.Size(308, 26);
+            this.txtLoginPassword.TabIndex = 4;
+            this.txtLoginPassword.UseSystemPasswordChar = true;
+            // 
+            // lblLoginPassword
+            // 
+            this.lblLoginPassword.AutoSize = true;
+            this.lblLoginPassword.Location = new System.Drawing.Point(26, 132);
+            this.lblLoginPassword.Name = "lblLoginPassword";
+            this.lblLoginPassword.Size = new System.Drawing.Size(78, 20);
+            this.lblLoginPassword.TabIndex = 3;
+            this.lblLoginPassword.Text = "Password";
+            // 
+            // txtLoginUsername
+            // 
+            this.txtLoginUsername.Location = new System.Drawing.Point(30, 96);
+            this.txtLoginUsername.Name = "txtLoginUsername";
+            this.txtLoginUsername.Size = new System.Drawing.Size(308, 26);
+            this.txtLoginUsername.TabIndex = 2;
+            // 
+            // lblLoginUsername
+            // 
+            this.lblLoginUsername.AutoSize = true;
+            this.lblLoginUsername.Location = new System.Drawing.Point(26, 72);
+            this.lblLoginUsername.Name = "lblLoginUsername";
+            this.lblLoginUsername.Size = new System.Drawing.Size(83, 20);
+            this.lblLoginUsername.TabIndex = 1;
+            this.lblLoginUsername.Text = "Username";
+            // 
+            // lblLoginTitle
+            // 
+            this.lblLoginTitle.AutoSize = true;
+            this.lblLoginTitle.Font = new System.Drawing.Font("Segoe UI Semibold", 11F, System.Drawing.FontStyle.Bold);
+            this.lblLoginTitle.Location = new System.Drawing.Point(24, 20);
+            this.lblLoginTitle.Name = "lblLoginTitle";
+            this.lblLoginTitle.Size = new System.Drawing.Size(69, 30);
+            this.lblLoginTitle.TabIndex = 0;
+            this.lblLoginTitle.Text = "Login";
+            // 
             // MenuForm
             // ─────────────────────────────────────────────────
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -464,7 +564,6 @@ namespace EmailTool
             this.Name = "MenuForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "CommHub";
-
             this.panelHeader.ResumeLayout(false);
             this.panelHeader.PerformLayout();
             this.panelSidebar.ResumeLayout(false);
@@ -476,6 +575,7 @@ namespace EmailTool
             this.panelLogin.ResumeLayout(false);
             this.panelLogin.PerformLayout();
             this.ResumeLayout(false);
+
         }
 
         // ── Designer field declarations ───────────────────────

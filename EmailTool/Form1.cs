@@ -585,6 +585,8 @@ namespace EmailTool
             lblTestMail.Visible = testing;
             txtTestMail.Visible = testing;
         }
+
+        
     }
 
     // ── Model Classes ─────────────────────────────────────────────────────────
