@@ -183,6 +183,17 @@ namespace EmailTool
             }
         }
 
+        //indivudal email
+        private void btnEmailIndividual_Click(object sender, EventArgs e)
+        {
+            using (var form = new EmailIndividual())
+            {
+                this.Hide();
+                form.ShowDialog(this);
+                this.Show();
+            }
+        }
+
         private void btnSmsIndividual_Click(object sender, EventArgs e)
         {
             MessageBox.Show("SMS Individual module coming soon.", "Coming Soon",
