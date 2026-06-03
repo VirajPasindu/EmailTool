@@ -1,14 +1,24 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Data.SqlClient;
+﻿using EmailTool;
+using Newtonsoft.Json;
+using System;
 using System.Drawing;
+using System.Net.Http;
+using System.Text;
 using System.Windows.Forms;
+
 
 namespace EmailTool
 {
     public partial class Form4 : Form
     {
+        // ── Change this to your actual API base URL ──────────────
+        private const string ApiBaseUrl = "https://localhost:7258";
+        // ─────────────────────────────────────────────────────────
+
+        private static readonly HttpClient _http = new HttpClient();
+
+        private CustomerDetailDto _customer = null;
+
         public Form4()
         {
             InitializeComponent();
@@ -22,10 +32,9 @@ namespace EmailTool
             txtAccountNumber.GotFocus += TxtAccountNumber_GotFocus;
             txtAccountNumber.LostFocus += TxtAccountNumber_LostFocus;
 
-            // Hide SMS section until account is submitted
-            lblMobileNumbers.Visible = false;
-            cmbMobileNumbers.Visible = false;
-            grpSmsSection.Visible = false;
+            cmbAlias.Items.AddRange(new object[] { "CEB Info", "EDL Info" });
+
+            HideCustomerFields();
         }
 
         // =============================================
@@ -50,159 +59,227 @@ namespace EmailTool
         }
 
         // =============================================
-        // SUBMIT BUTTON — Fetch mobile numbers from DB
+        // SUBMIT — fetch customer details from API
         // =============================================
-        private void btnSubmitAccount_Click(object sender, EventArgs e)
+        private async void btnSubmitAccount_Click(object sender, EventArgs e)
         {
             string accountNumber = txtAccountNumber.Text.Trim();
 
             if (string.IsNullOrWhiteSpace(accountNumber) ||
                 accountNumber == "Enter Account Number...")
             {
-                MessageBox.Show(
-                    "Please enter an Account Number.",
-                    "Validation",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning);
+                MessageBox.Show("Please enter an Account Number.",
+                    "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            cmbMobileNumbers.Items.Clear();
-            List<string> numbers = GetMobileNumbersByAccount(accountNumber);
-
-            if (numbers.Count == 0)
-            {
-                MessageBox.Show(
-                    "No mobile numbers found for this account.",
-                    "Not Found",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information);
-
-                lblMobileNumbers.Visible = false;
-                cmbMobileNumbers.Visible = false;
-                grpSmsSection.Visible = false;
-                return;
-            }
-
-            foreach (string num in numbers)
-                cmbMobileNumbers.Items.Add(num);
-
-            cmbMobileNumbers.SelectedIndex = 0;
-
-            lblMobileNumbers.Visible = true;
-            cmbMobileNumbers.Visible = true;
-            grpSmsSection.Visible = true;
-        }
-
-        // =============================================
-        // DATABASE — Get mobile numbers by account
-        // =============================================
-        private List<string> GetMobileNumbersByAccount(string accountNumber)
-        {
-            List<string> numbers = new List<string>();
-
-            // *** Replace with your actual connection string ***
-            string connStr = "Your_Connection_String_Here";
+            btnSubmitAccount.Enabled = false;
+            HideCustomerFields();
 
             try
             {
-                using (SqlConnection conn = new SqlConnection(connStr))
+                var requestBody = new { AccNbr = accountNumber };
+                string jsonBody = JsonConvert.SerializeObject(requestBody);
+                var content = new StringContent(jsonBody, Encoding.UTF8, "application/json");
+
+                HttpResponseMessage response = await _http.PostAsync(
+                    ApiBaseUrl + "/api/IndividualCustomerDetails/GetCustomerDetails", content);
+
+                if (response.StatusCode == System.Net.HttpStatusCode.NotFound)
                 {
-                    conn.Open();
-
-                    // *** Replace table/column names with your actual schema ***
-                    string query = @"
-                        SELECT MobileNumber
-                        FROM   CustomerContacts
-                        WHERE  AccountNumber = @AccountNumber
-                          AND  MobileNumber  IS NOT NULL";
-
-                    using (SqlCommand cmd = new SqlCommand(query, conn))
-                    {
-                        cmd.Parameters.AddWithValue("@AccountNumber", accountNumber);
-
-                        using (SqlDataReader reader = cmd.ExecuteReader())
-                        {
-                            while (reader.Read())
-                                numbers.Add(reader["MobileNumber"].ToString());
-                        }
-                    }
+                    MessageBox.Show("No customer found for this account number.",
+                        "Not Found", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
                 }
+
+                if (!response.IsSuccessStatusCode)
+                {
+                    MessageBox.Show("API error: " + response.StatusCode,
+                        "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+
+                string responseJson = await response.Content.ReadAsStringAsync();
+                _customer = JsonConvert.DeserializeObject<CustomerDetailDto>(responseJson);
+
+                if (_customer == null)
+                {
+                    MessageBox.Show("Unexpected empty response from API.",
+                        "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+
+                // ── Populate Tel Number (read-only display) ────────
+                txtTelNbr.Text = _customer.TelNbr != null ? _customer.TelNbr.Trim() : string.Empty;
+
+                // ── Populate mobile number dropdown ────────────────
+                cmbMobileNumbers.Items.Clear();
+
+                if (!string.IsNullOrWhiteSpace(_customer.MobileNo))
+                    cmbMobileNumbers.Items.Add(_customer.MobileNo.Trim());
+
+                if (!string.IsNullOrWhiteSpace(_customer.TelNbr) &&
+                    _customer.TelNbr.Trim() != (_customer.MobileNo != null ? _customer.MobileNo.Trim() : string.Empty))
+                    cmbMobileNumbers.Items.Add(_customer.TelNbr.Trim());
+
+                if (cmbMobileNumbers.Items.Count == 0)
+                {
+                    MessageBox.Show("No mobile numbers found for this account.",
+                        "Not Found", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
+
+                cmbMobileNumbers.SelectedIndex = 0;
+
+                lblTelNbr.Visible = true;
+                txtTelNbr.Visible = true;
+                lblMobileNumbers.Visible = true;
+                cmbMobileNumbers.Visible = true;
+                lblAlias.Visible = true;
+                cmbAlias.Visible = true;
+                grpSmsSection.Visible = true;
+
+                if (cmbAlias.Items.Count > 0)
+                    cmbAlias.SelectedIndex = 0;
             }
             catch (Exception ex)
             {
-                MessageBox.Show(
-                    "Database error: " + ex.Message,
-                    "Error",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
+                MessageBox.Show("Error contacting API: " + ex.Message,
+                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-
-            return numbers;
+            finally
+            {
+                btnSubmitAccount.Enabled = true;
+            }
         }
 
         // =============================================
-        // SEND SMS BUTTON
+        // SEND SMS — POST to /api/Smsout/insert
         // =============================================
-        private void btnSendSms_Click(object sender, EventArgs e)
+        private async void btnSendSms_Click(object sender, EventArgs e)
         {
             if (cmbMobileNumbers.SelectedItem == null)
             {
-                MessageBox.Show(
-                    "Please select a mobile number.",
-                    "Validation",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning);
+                MessageBox.Show("Please select a mobile number.",
+                    "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (cmbAlias.SelectedItem == null)
+            {
+                MessageBox.Show("Please select an Alias.",
+                    "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
             if (string.IsNullOrWhiteSpace(txtSmsBody.Text))
             {
-                MessageBox.Show(
-                    "Please enter an SMS message.",
-                    "Validation",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning);
+                MessageBox.Show("Please enter an SMS message.",
+                    "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            string selectedNumber = cmbMobileNumbers.SelectedItem.ToString();
-            string smsMessage = txtSmsBody.Text.Trim();
+            string selectedMobile = cmbMobileNumbers.SelectedItem.ToString();
+            string selectedAlias = cmbAlias.SelectedItem.ToString();
+            string accountNumber = txtAccountNumber.Text.Trim();
+            string message = txtSmsBody.Text.Trim();
 
-            // -----------------------------------------------
-            // TODO: Replace this block with your SMS gateway
-            // -----------------------------------------------
-            // Example using Twilio (install NuGet: Twilio):
-            //
-            // TwilioClient.Init("ACCOUNT_SID", "AUTH_TOKEN");
-            // MessageResource.Create(
-            //     body: smsMessage,
-            //     from: new Twilio.Types.PhoneNumber("+1XXXXXXXXXX"),
-            //     to:   new Twilio.Types.PhoneNumber(selectedNumber)
-            // );
-            // -----------------------------------------------
+            var payload = new
+            {
+                teleNo = selectedMobile,
+                acctNumber = accountNumber,
+                message = message,
+                alias = selectedAlias
+            };
 
-            MessageBox.Show(
-                $"SMS sent successfully!\n\nTo: {selectedNumber}\nMessage: {smsMessage}",
-                "SMS Sent",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Information);
+            btnSendSms.Enabled = false;
+
+            try
+            {
+                string jsonPayload = JsonConvert.SerializeObject(payload);
+                var content = new StringContent(jsonPayload, Encoding.UTF8, "application/json");
+
+                HttpResponseMessage response = await _http.PostAsync(
+                    ApiBaseUrl + "/api/Smsout/insert", content);
+
+                if (response.IsSuccessStatusCode)
+                {
+                    string responseJson = await response.Content.ReadAsStringAsync();
+                    SmsInsertResponseDto result = JsonConvert.DeserializeObject<SmsInsertResponseDto>(responseJson);
+
+                    string recNo = result != null ? result.RecNo.ToString() : "N/A";
+
+                    MessageBox.Show(
+                        "SMS queued successfully!\n\nTo: " + selectedMobile + "\nRecord No: " + recNo,
+                        "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                    txtSmsBody.Clear();
+                }
+                else
+                {
+                    string errorBody = await response.Content.ReadAsStringAsync();
+                    MessageBox.Show("Failed to send SMS.\n\nStatus: " + response.StatusCode + "\n" + errorBody,
+                        "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error contacting API: " + ex.Message,
+                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                btnSendSms.Enabled = true;
+            }
         }
 
         // =============================================
-        // BACK BUTTON
+        // HELPERS
+        // =============================================
+        private void HideCustomerFields()
+        {
+            _customer = null;
+            txtTelNbr.Text = string.Empty;
+            lblTelNbr.Visible = false;
+            txtTelNbr.Visible = false;
+            lblMobileNumbers.Visible = false;
+            cmbMobileNumbers.Visible = false;
+            lblAlias.Visible = false;
+            cmbAlias.Visible = false;
+            grpSmsSection.Visible = false;
+        }
+
+        // =============================================
+        // BACK / CLOSE
         // =============================================
         private void btnBack_Click(object sender, EventArgs e)
         {
             this.Close();
         }
 
-        // =============================================
-        // CLOSE BUTTON
-        // =============================================
         private void btnClose_Click(object sender, EventArgs e)
         {
             Application.Exit();
         }
+    }
+
+    // ── Local DTOs ───────────────────────────────────────────
+    internal class CustomerDetailDto
+    {
+        public string AccNbr { get; set; }
+        public string Name { get; set; }
+        public string TelNbr { get; set; }
+        public string MobileNo { get; set; }
+        public string Email { get; set; }
+        public string AddressL1 { get; set; }
+        public string AddressL2 { get; set; }
+        public string City { get; set; }
+    }
+
+    internal class SmsInsertResponseDto
+    {
+        public bool Success { get; set; }
+        public int RecNo { get; set; }
+        public string Message { get; set; }
     }
 }
