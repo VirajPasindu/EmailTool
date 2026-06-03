@@ -1,0 +1,29 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36811.4
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EmailTool", "EmailTool\EmailTool.csproj", "{B43621F6-CE3F-42A4-A4AF-02CE6325520F}"
+EndProject
+Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "EmailPassingTool", "EmailPassingTool\EmailPassingTool.vdproj", "{52FB1FFE-02C8-3C4B-F07A-E02141C50315}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B43621F6-CE3F-42A4-A4AF-02CE6325520F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B43621F6-CE3F-42A4-A4AF-02CE6325520F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B43621F6-CE3F-42A4-A4AF-02CE6325520F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B43621F6-CE3F-42A4-A4AF-02CE6325520F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{52FB1FFE-02C8-3C4B-F07A-E02141C50315}.Debug|Any CPU.ActiveCfg = Debug
+		{52FB1FFE-02C8-3C4B-F07A-E02141C50315}.Release|Any CPU.ActiveCfg = Release
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {DCB92652-250A-4AA0-8AAB-84CC2CBBC116}
+	EndGlobalSection
+EndGlobal

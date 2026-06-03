@@ -1,0 +1,253 @@
+﻿namespace EmailTool
+{
+    partial class Form4
+    {
+        private System.ComponentModel.IContainer components = null;
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+                components.Dispose();
+            base.Dispose(disposing);
+        }
+
+        private void InitializeComponent()
+        {
+            this.pnlHeader = new System.Windows.Forms.Panel();
+            this.lblTitle = new System.Windows.Forms.Label();
+            this.lblSubtitle = new System.Windows.Forms.Label();
+            this.lblAccountNumber = new System.Windows.Forms.Label();
+            this.txtAccountNumber = new System.Windows.Forms.TextBox();
+            this.btnSubmitAccount = new System.Windows.Forms.Button();
+            this.lblMobileNumbers = new System.Windows.Forms.Label();
+            this.cmbMobileNumbers = new System.Windows.Forms.ComboBox();
+            this.grpSmsSection = new System.Windows.Forms.GroupBox();
+            this.lblSmsBody = new System.Windows.Forms.Label();
+            this.txtSmsBody = new System.Windows.Forms.RichTextBox();
+            this.btnSendSms = new System.Windows.Forms.Button();
+            this.btnBack = new System.Windows.Forms.Button();
+            this.btnClose = new System.Windows.Forms.Button();
+            this.pnlHeader.SuspendLayout();
+            this.grpSmsSection.SuspendLayout();
+            this.SuspendLayout();
+            // 
+            // pnlHeader
+            // 
+            this.pnlHeader.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(46)))), ((int)(((byte)(97)))));
+            this.pnlHeader.Controls.Add(this.lblTitle);
+            this.pnlHeader.Controls.Add(this.lblSubtitle);
+            this.pnlHeader.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlHeader.Location = new System.Drawing.Point(0, 0);
+            this.pnlHeader.Name = "pnlHeader";
+            this.pnlHeader.Size = new System.Drawing.Size(1000, 70);
+            this.pnlHeader.TabIndex = 0;
+            // 
+            // lblTitle
+            // 
+            this.lblTitle.AutoSize = true;
+            this.lblTitle.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Bold);
+            this.lblTitle.ForeColor = System.Drawing.Color.White;
+            this.lblTitle.Location = new System.Drawing.Point(15, 10);
+            this.lblTitle.Name = "lblTitle";
+            this.lblTitle.Size = new System.Drawing.Size(334, 24);
+            this.lblTitle.TabIndex = 0;
+            this.lblTitle.Text = "SMS Tool > Send SMS by Account";
+            // 
+            // lblSubtitle
+            // 
+            this.lblSubtitle.AutoSize = true;
+            this.lblSubtitle.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.5F);
+            this.lblSubtitle.ForeColor = System.Drawing.Color.LightSteelBlue;
+            this.lblSubtitle.Location = new System.Drawing.Point(17, 42);
+            this.lblSubtitle.Name = "lblSubtitle";
+            this.lblSubtitle.Size = new System.Drawing.Size(203, 15);
+            this.lblSubtitle.TabIndex = 1;
+            this.lblSubtitle.Text = "Professional Bill Distribution System";
+            // 
+            // lblAccountNumber
+            // 
+            this.lblAccountNumber.AutoSize = true;
+            this.lblAccountNumber.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
+            this.lblAccountNumber.Location = new System.Drawing.Point(25, 100);
+            this.lblAccountNumber.Name = "lblAccountNumber";
+            this.lblAccountNumber.Size = new System.Drawing.Size(101, 15);
+            this.lblAccountNumber.TabIndex = 1;
+            this.lblAccountNumber.Text = "Account Number:";
+            // 
+            // txtAccountNumber
+            // 
+            this.txtAccountNumber.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
+            this.txtAccountNumber.ForeColor = System.Drawing.Color.Gray;
+            this.txtAccountNumber.Location = new System.Drawing.Point(155, 97);
+            this.txtAccountNumber.Name = "txtAccountNumber";
+            this.txtAccountNumber.Size = new System.Drawing.Size(280, 21);
+            this.txtAccountNumber.TabIndex = 2;
+            this.txtAccountNumber.Text = "Enter Account Number...";
+            // 
+            // btnSubmitAccount
+            // 
+            this.btnSubmitAccount.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(34)))), ((int)(((byte)(139)))), ((int)(((byte)(34)))));
+            this.btnSubmitAccount.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnSubmitAccount.FlatAppearance.BorderSize = 0;
+            this.btnSubmitAccount.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSubmitAccount.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
+            this.btnSubmitAccount.ForeColor = System.Drawing.Color.White;
+            this.btnSubmitAccount.Location = new System.Drawing.Point(155, 128);
+            this.btnSubmitAccount.Name = "btnSubmitAccount";
+            this.btnSubmitAccount.Size = new System.Drawing.Size(120, 30);
+            this.btnSubmitAccount.TabIndex = 3;
+            this.btnSubmitAccount.Text = "Submit";
+            this.btnSubmitAccount.UseVisualStyleBackColor = false;
+            this.btnSubmitAccount.Click += new System.EventHandler(this.btnSubmitAccount_Click);
+            // 
+            // lblMobileNumbers
+            // 
+            this.lblMobileNumbers.AutoSize = true;
+            this.lblMobileNumbers.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
+            this.lblMobileNumbers.Location = new System.Drawing.Point(25, 175);
+            this.lblMobileNumbers.Name = "lblMobileNumbers";
+            this.lblMobileNumbers.Size = new System.Drawing.Size(96, 15);
+            this.lblMobileNumbers.TabIndex = 4;
+            this.lblMobileNumbers.Text = "Mobile Number:";
+            this.lblMobileNumbers.Visible = false;
+            // 
+            // cmbMobileNumbers
+            // 
+            this.cmbMobileNumbers.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbMobileNumbers.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
+            this.cmbMobileNumbers.Location = new System.Drawing.Point(155, 172);
+            this.cmbMobileNumbers.Name = "cmbMobileNumbers";
+            this.cmbMobileNumbers.Size = new System.Drawing.Size(280, 23);
+            this.cmbMobileNumbers.TabIndex = 5;
+            this.cmbMobileNumbers.Visible = false;
+            // 
+            // grpSmsSection
+            // 
+            this.grpSmsSection.Controls.Add(this.lblSmsBody);
+            this.grpSmsSection.Controls.Add(this.txtSmsBody);
+            this.grpSmsSection.Controls.Add(this.btnSendSms);
+            this.grpSmsSection.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
+            this.grpSmsSection.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(46)))), ((int)(((byte)(97)))));
+            this.grpSmsSection.Location = new System.Drawing.Point(15, 210);
+            this.grpSmsSection.Name = "grpSmsSection";
+            this.grpSmsSection.Size = new System.Drawing.Size(960, 160);
+            this.grpSmsSection.TabIndex = 6;
+            this.grpSmsSection.TabStop = false;
+            this.grpSmsSection.Text = "SMS Message";
+            this.grpSmsSection.Visible = false;
+            // 
+            // lblSmsBody
+            // 
+            this.lblSmsBody.AutoSize = true;
+            this.lblSmsBody.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
+            this.lblSmsBody.Location = new System.Drawing.Point(10, 28);
+            this.lblSmsBody.Name = "lblSmsBody";
+            this.lblSmsBody.Size = new System.Drawing.Size(91, 15);
+            this.lblSmsBody.TabIndex = 0;
+            this.lblSmsBody.Text = "Message Body:";
+            // 
+            // txtSmsBody
+            // 
+            this.txtSmsBody.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
+            this.txtSmsBody.Location = new System.Drawing.Point(110, 22);
+            this.txtSmsBody.Name = "txtSmsBody";
+            this.txtSmsBody.ScrollBars = System.Windows.Forms.RichTextBoxScrollBars.Vertical;
+            this.txtSmsBody.Size = new System.Drawing.Size(830, 85);
+            this.txtSmsBody.TabIndex = 1;
+            this.txtSmsBody.Text = "";
+            // 
+            // btnSendSms
+            // 
+            this.btnSendSms.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(46)))), ((int)(((byte)(97)))));
+            this.btnSendSms.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnSendSms.FlatAppearance.BorderSize = 0;
+            this.btnSendSms.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSendSms.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.5F, System.Drawing.FontStyle.Bold);
+            this.btnSendSms.ForeColor = System.Drawing.Color.White;
+            this.btnSendSms.Location = new System.Drawing.Point(110, 118);
+            this.btnSendSms.Name = "btnSendSms";
+            this.btnSendSms.Size = new System.Drawing.Size(130, 33);
+            this.btnSendSms.TabIndex = 2;
+            this.btnSendSms.Text = "Send SMS";
+            this.btnSendSms.UseVisualStyleBackColor = false;
+            this.btnSendSms.Click += new System.EventHandler(this.btnSendSms_Click);
+            // 
+            // btnBack
+            // 
+            this.btnBack.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.btnBack.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnBack.FlatAppearance.BorderSize = 0;
+            this.btnBack.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnBack.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.5F, System.Drawing.FontStyle.Bold);
+            this.btnBack.ForeColor = System.Drawing.Color.White;
+            this.btnBack.Location = new System.Drawing.Point(15, 390);
+            this.btnBack.Name = "btnBack";
+            this.btnBack.Size = new System.Drawing.Size(100, 33);
+            this.btnBack.TabIndex = 7;
+            this.btnBack.Text = "Back";
+            this.btnBack.UseVisualStyleBackColor = false;
+            this.btnBack.Click += new System.EventHandler(this.btnBack_Click);
+            // 
+            // btnClose
+            // 
+            this.btnClose.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+            this.btnClose.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnClose.FlatAppearance.BorderSize = 0;
+            this.btnClose.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnClose.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.5F, System.Drawing.FontStyle.Bold);
+            this.btnClose.ForeColor = System.Drawing.Color.White;
+            this.btnClose.Location = new System.Drawing.Point(125, 390);
+            this.btnClose.Name = "btnClose";
+            this.btnClose.Size = new System.Drawing.Size(100, 33);
+            this.btnClose.TabIndex = 8;
+            this.btnClose.Text = "Close";
+            this.btnClose.UseVisualStyleBackColor = false;
+            this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
+            // 
+            // Form4
+            // 
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(240)))), ((int)(((byte)(240)))));
+            this.ClientSize = new System.Drawing.Size(1000, 446);
+            this.Controls.Add(this.pnlHeader);
+            this.Controls.Add(this.lblAccountNumber);
+            this.Controls.Add(this.txtAccountNumber);
+            this.Controls.Add(this.btnSubmitAccount);
+            this.Controls.Add(this.lblMobileNumbers);
+            this.Controls.Add(this.cmbMobileNumbers);
+            this.Controls.Add(this.grpSmsSection);
+            this.Controls.Add(this.btnBack);
+            this.Controls.Add(this.btnClose);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.MaximizeBox = false;
+            this.Name = "Form4";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Text = "Email Tool - Professional Edition";
+            this.Load += new System.EventHandler(this.Form4_Load);
+            this.pnlHeader.ResumeLayout(false);
+            this.pnlHeader.PerformLayout();
+            this.grpSmsSection.ResumeLayout(false);
+            this.grpSmsSection.PerformLayout();
+            this.ResumeLayout(false);
+            this.PerformLayout();
+
+        }
+
+        // ── Designer field declarations ───────────────────────
+        private System.Windows.Forms.Panel pnlHeader;
+        private System.Windows.Forms.Label lblTitle;
+        private System.Windows.Forms.Label lblSubtitle;
+        private System.Windows.Forms.Label lblAccountNumber;
+        private System.Windows.Forms.TextBox txtAccountNumber;
+        private System.Windows.Forms.Button btnSubmitAccount;
+        private System.Windows.Forms.Label lblMobileNumbers;
+        private System.Windows.Forms.ComboBox cmbMobileNumbers;
+        private System.Windows.Forms.GroupBox grpSmsSection;
+        private System.Windows.Forms.Label lblSmsBody;
+        private System.Windows.Forms.RichTextBox txtSmsBody;
+        private System.Windows.Forms.Button btnSendSms;
+        private System.Windows.Forms.Button btnBack;
+        private System.Windows.Forms.Button btnClose;
+    }
+}
