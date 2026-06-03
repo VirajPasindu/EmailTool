@@ -131,9 +131,9 @@ namespace EmailTool
             this.lblBillCycle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(60)))), ((int)(((byte)(100)))));
             this.lblBillCycle.Location = new System.Drawing.Point(320, 88);
             this.lblBillCycle.Name = "lblBillCycle";
-            this.lblBillCycle.Size = new System.Drawing.Size(95, 25);
+
             this.lblBillCycle.TabIndex = 2;
-            this.lblBillCycle.Text = "Bill Cycle:";
+            this.lblBillCycle.Text = "Bill Month:";
             // 
             // lblTo
             // 
@@ -195,7 +195,7 @@ namespace EmailTool
             this.txtTo.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(243)))), ((int)(((byte)(248)))));
             this.txtTo.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtTo.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.txtTo.Location = new System.Drawing.Point(380, 131);
+            this.txtTo.Location = new System.Drawing.Point(394, 133);
             this.txtTo.Name = "txtTo";
             this.txtTo.ReadOnly = true;
             this.txtTo.Size = new System.Drawing.Size(430, 31);
@@ -304,9 +304,9 @@ namespace EmailTool
             this.button1.ForeColor = System.Drawing.Color.White;
             this.button1.Location = new System.Drawing.Point(148, 131);
             this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(207, 27);
+            this.button1.Size = new System.Drawing.Size(220, 27);
             this.button1.TabIndex = 20;
-            this.button1.Text = "Browse Bill Folder";
+            this.button1.Text = "Browse Disconnection Notice Folder";
             this.button1.UseVisualStyleBackColor = false;
             // 
             // label1

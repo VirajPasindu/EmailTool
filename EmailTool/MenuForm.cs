@@ -172,7 +172,6 @@ namespace EmailTool
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
-        // *** UPDATED — now opens Form4 ***
         private void btnSmsBulk_Click(object sender, EventArgs e)
         {
             using (var form = new Form4())
@@ -183,10 +182,10 @@ namespace EmailTool
             }
         }
 
-        //indivudal email
+        // *** UPDATED — now opens Form5 ***
         private void btnEmailIndividual_Click(object sender, EventArgs e)
         {
-            using (var form = new EmailIndividual())
+            using (var form = new Form5())
             {
                 this.Hide();
                 form.ShowDialog(this);
