@@ -28,9 +28,6 @@ namespace EmailTool
         // ── REMOVED: old linear progress bar ─────────────────────────────────
         // private ProgressBar progressBar;
 
-        // ── NEW: pie-chart style progress control ─────────────────────────────
-        private PieProgressControl pieProgress;
-
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -178,7 +175,7 @@ namespace EmailTool
             this.lblProgressStatus.AutoSize = true;
             this.lblProgressStatus.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.lblProgressStatus.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(100)))), ((int)(((byte)(180)))));
-            this.lblProgressStatus.Location = new System.Drawing.Point(936, 632);
+            this.lblProgressStatus.Location = new System.Drawing.Point(924, 650);
             this.lblProgressStatus.Name = "lblProgressStatus";
             this.lblProgressStatus.Size = new System.Drawing.Size(61, 15);
             this.lblProgressStatus.TabIndex = 19;
@@ -284,7 +281,6 @@ namespace EmailTool
             this.btnSend.TabIndex = 17;
             this.btnSend.Text = "Send Email";
             this.btnSend.UseVisualStyleBackColor = false;
-            this.btnSend.Click += new System.EventHandler(this.btnSend_Click_1);
             // 
             // button1
             // 
@@ -627,19 +623,20 @@ namespace EmailTool
             // pieProgress
             // 
             this.pieProgress.BackCircleColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(180)))));
-            this.pieProgress.BackColor = System.Drawing.Color.Transparent;
-            this.pieProgress.Location = new System.Drawing.Point(804, 562);
+            //this.pieProgress.BackColor = System.Drawing.Color.Transparent;
+            this.pieProgress.Location = new System.Drawing.Point(846, 585);
             this.pieProgress.Name = "pieProgress";
             this.pieProgress.ProgressColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(160)))), ((int)(((byte)(255)))));
-            this.pieProgress.ShowPercentText = false;
-            this.pieProgress.Size = new System.Drawing.Size(205, 173);
-            this.pieProgress.TabIndex = 99;
+            this.pieProgress.ShowPercentText = true;
+            this.pieProgress.Size = new System.Drawing.Size(151, 152);
+            this.pieProgress.TabIndex = 102;
             this.pieProgress.Value = 0;
             // 
             // Form3
             // 
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.ClientSize = new System.Drawing.Size(1009, 740);
+            this.Controls.Add(this.pieProgress);
             this.Controls.Add(this.rbSendCustomer);
             this.Controls.Add(this.pnlHeader);
             this.Controls.Add(this.rbTesting);
@@ -685,7 +682,6 @@ namespace EmailTool
             this.Controls.Add(this.button3);
             this.Controls.Add(this.btnSend);
             this.Controls.Add(this.button4);
-            this.Controls.Add(this.pieProgress);
             this.Controls.Add(this.lblProgressStatus);
             this.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.Name = "Form3";
@@ -726,5 +722,6 @@ namespace EmailTool
         private Panel panelAttachment;
         private Panel sep1, sep2, sep3, sep4, sep5;
         private Panel sep6, sep7, sep8, sep9, sep10;
+        private PieProgressControl pieProgress;
     }
 }

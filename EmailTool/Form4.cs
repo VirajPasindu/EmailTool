@@ -1,11 +1,9 @@
-﻿using EmailTool;
-using Newtonsoft.Json;
-using System;
+﻿using System;
 using System.Drawing;
 using System.Net.Http;
 using System.Text;
 using System.Windows.Forms;
-
+using Newtonsoft.Json;
 
 namespace EmailTool
 {
@@ -15,7 +13,11 @@ namespace EmailTool
         private const string ApiBaseUrl = "https://localhost:7258";
         // ─────────────────────────────────────────────────────────
 
-        private static readonly HttpClient _http = new HttpClient();
+        private static readonly HttpClient _http = new HttpClient(
+            new HttpClientHandler
+            {
+                ServerCertificateCustomValidationCallback = (message, cert, chain, errors) => true
+            });
 
         private CustomerDetailDto _customer = null;
 
@@ -138,6 +140,7 @@ namespace EmailTool
                 lblAlias.Visible = true;
                 cmbAlias.Visible = true;
                 grpSmsSection.Visible = true;
+                grpSendMode.Visible = true;
 
                 if (cmbAlias.Items.Count > 0)
                     cmbAlias.SelectedIndex = 0;
@@ -151,6 +154,19 @@ namespace EmailTool
             {
                 btnSubmitAccount.Enabled = true;
             }
+        }
+
+        // =============================================
+        // SEND MODE RADIO BUTTONS
+        // =============================================
+        private void rdoSendMode_CheckedChanged(object sender, EventArgs e)
+        {
+            bool isTesting = rdoTesting.Checked;
+            lblTestNumber.Visible = isTesting;
+            txtTestNumber.Visible = isTesting;
+
+            if (!isTesting)
+                txtTestNumber.Text = string.Empty;
         }
 
         // =============================================
@@ -179,14 +195,33 @@ namespace EmailTool
                 return;
             }
 
-            string selectedMobile = cmbMobileNumbers.SelectedItem.ToString();
+            // ── Determine target number based on send mode ─────────
+            string targetMobile;
+
+            if (rdoTesting.Checked)
+            {
+                if (string.IsNullOrWhiteSpace(txtTestNumber.Text))
+                {
+                    MessageBox.Show("Please enter a test mobile number.",
+                        "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtTestNumber.Focus();
+                    return;
+                }
+                targetMobile = txtTestNumber.Text.Trim();
+            }
+            else
+            {
+                targetMobile = cmbMobileNumbers.SelectedItem.ToString();
+            }
+            // ───────────────────────────────────────────────────────
+
             string selectedAlias = cmbAlias.SelectedItem.ToString();
             string accountNumber = txtAccountNumber.Text.Trim();
             string message = txtSmsBody.Text.Trim();
 
             var payload = new
             {
-                teleNo = selectedMobile,
+                teleNo = targetMobile,
                 acctNumber = accountNumber,
                 message = message,
                 alias = selectedAlias
@@ -208,9 +243,10 @@ namespace EmailTool
                     SmsInsertResponseDto result = JsonConvert.DeserializeObject<SmsInsertResponseDto>(responseJson);
 
                     string recNo = result != null ? result.RecNo.ToString() : "N/A";
+                    string modeLabel = rdoTesting.Checked ? " [TEST MODE]" : string.Empty;
 
                     MessageBox.Show(
-                        "SMS queued successfully!\n\nTo: " + selectedMobile + "\nRecord No: " + recNo,
+                        "SMS queued successfully!" + modeLabel + "\n\nTo: " + targetMobile + "\nRecord No: " + recNo,
                         "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                     txtSmsBody.Clear();
@@ -247,6 +283,13 @@ namespace EmailTool
             lblAlias.Visible = false;
             cmbAlias.Visible = false;
             grpSmsSection.Visible = false;
+            grpSendMode.Visible = false;
+
+            // Reset send mode back to default
+            rdoSendToCustomer.Checked = true;
+            txtTestNumber.Text = string.Empty;
+            lblTestNumber.Visible = false;
+            txtTestNumber.Visible = false;
         }
 
         // =============================================

@@ -35,6 +35,10 @@ namespace EmailTool
         public Form1()
         {
             InitializeComponent();
+
+            // ── Wire toolbar to the message body RichTextBox ──────────────────
+            richToolbar.AttachTo(txtBody);
+
             SetupNLog();
             this.Text = "EDisconnection";
 
@@ -66,8 +70,6 @@ namespace EmailTool
             LoadBillCycles();
             UpdateProgress(0, 0);
 
-            // pieProgress is already created in Form1.Designer.cs
-            // Start hidden until send begins
             pieProgress.Visible = true;
             pieProgress.Value = 0;
             pieProgress.ShowPercentText = false;
@@ -90,20 +92,14 @@ namespace EmailTool
 
         // ====================== PIE PROGRESS CONTROL ======================
 
-        /// <summary>
-        /// Call when a long operation starts — pie spins freely (indeterminate).
-        /// </summary>
         public void StartLoadingAnimation()
         {
             pieProgress.Value = 0;
-            pieProgress.ShowPercentText = false; // no % text while spinning freely
+            pieProgress.ShowPercentText = false;
             pieProgress.Visible = true;
             pieProgress.StartAnimation();
         }
 
-        /// <summary>
-        /// Call when operation finishes — stops spinning, keeps final % visible.
-        /// </summary>
         public void StopLoadingAnimation()
         {
             pieProgress.StopAnimation();
@@ -259,9 +255,7 @@ namespace EmailTool
             lock (this)
             {
                 using (StreamWriter sw = File.AppendText(strPath))
-                {
                     sw.WriteLine($"{correctN}. To: {toEmail} - Acc: {billactno} | Start: {startTime:HH:mm:ss} | End: {DateTime.Now:HH:mm:ss}");
-                }
             }
         }
 
@@ -274,9 +268,7 @@ namespace EmailTool
             lock (this)
             {
                 using (StreamWriter sw = File.AppendText(strPath))
-                {
                     sw.WriteLine($"{errorN}. account No:{billactno}| email:{toEmail}| error:{ex.Message}| startTime:{startTime:HH:mm:ss}| EndTime:{DateTime.Now:HH:mm:ss}");
-                }
             }
         }
 
@@ -293,7 +285,6 @@ namespace EmailTool
                 return;
             }
 
-            // ── Disable send button and start pie spinning ────────────────────
             btnSend.Enabled = false;
             StartLoadingAnimation();
 
@@ -407,15 +398,12 @@ namespace EmailTool
                 }
 
                 processedCount++;
-
-                // ── Update pie to show real progress after each email ─────────
                 UpdateProgress(processedCount, totalPdfCount);
             }
 
             DateTime batchFinishedAt = DateTime.Now;
             TimeSpan totalDuration = batchFinishedAt - batchStartedAt;
 
-            // ── Stop spinning, show 100%, green status ────────────────────────
             StopLoadingAnimation();
             pieProgress.Value = 100;
 
@@ -426,21 +414,14 @@ namespace EmailTool
             MessageBox.Show($"Email process completed.\nSuccess: {successCount}\nFailed: {failedCount}\nDuration: {totalDuration:mm\\:ss}s");
         }
 
-        /// <summary>
-        /// Updates the pie progress control and the status label.
-        /// Switches from indeterminate spin to a real percentage arc.
-        /// </summary>
         private void UpdateProgress(int processed, int total)
         {
             int safeTotal = total > 0 ? total : 1;
             int safeProcessed = processed < 0 ? 0 : (processed > safeTotal ? safeTotal : processed);
-
-            // Switch pie from spinning mode to determinate percentage mode
             int percent = (int)((safeProcessed / (double)safeTotal) * 100);
             pieProgress.StopAnimation();
             pieProgress.ShowPercentText = true;
             pieProgress.Value = percent;
-
             lblProgressStatus.Text = $"{processed} out of {total}";
         }
 
@@ -518,6 +499,7 @@ namespace EmailTool
                         ? $"Your e-Bill {accountNumber}"
                         : txtSubject.Text.Trim();
 
+                    // Use RTF body content converted to HTML
                     StringBuilder sb = new StringBuilder();
                     sb.Append("<html><body><div style='font-family: Verdana, Geneva, sans-serif; font-size: 12px;'>");
                     if (!string.IsNullOrWhiteSpace(txtBody.Text))
@@ -544,8 +526,7 @@ namespace EmailTool
                     }
                 }
 
-                DateTime finishedAt = DateTime.Now;
-                logger.Info($"Success | {toEmail} | {accountNumber} | started {startedAt:HH:mm:ss} | finished {finishedAt:HH:mm:ss}");
+                logger.Info($"Success | {toEmail} | {accountNumber} | started {startedAt:HH:mm:ss} | finished {DateTime.Now:HH:mm:ss}");
                 return true;
             }
             catch (Exception ex)
@@ -555,15 +536,8 @@ namespace EmailTool
             }
         }
 
-        private void button3_Click(object sender, EventArgs e)
-        {
-            this.Hide();
-        }
-
-        private void BtnClose_Click(object sender, EventArgs e)
-        {
-            this.Close();
-        }
+        private void button3_Click(object sender, EventArgs e) => this.Hide();
+        private void BtnClose_Click(object sender, EventArgs e) => this.Close();
 
         private void AttachmentModeChanged(object sender, EventArgs e)
         {
@@ -585,8 +559,6 @@ namespace EmailTool
             lblTestMail.Visible = testing;
             txtTestMail.Visible = testing;
         }
-
-        
     }
 
     // ── Model Classes ─────────────────────────────────────────────────────────

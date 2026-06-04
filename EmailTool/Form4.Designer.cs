@@ -1,4 +1,6 @@
-﻿namespace EmailTool
+﻿using EmailTool;
+
+namespace EmailTool
 {
     partial class Form4
     {
@@ -29,10 +31,16 @@
             this.lblSmsBody = new System.Windows.Forms.Label();
             this.txtSmsBody = new System.Windows.Forms.RichTextBox();
             this.btnSendSms = new System.Windows.Forms.Button();
+            this.grpSendMode = new System.Windows.Forms.GroupBox();
+            this.rdoSendToCustomer = new System.Windows.Forms.RadioButton();
+            this.rdoTesting = new System.Windows.Forms.RadioButton();
+            this.lblTestNumber = new System.Windows.Forms.Label();
+            this.txtTestNumber = new System.Windows.Forms.TextBox();
             this.btnBack = new System.Windows.Forms.Button();
             this.btnClose = new System.Windows.Forms.Button();
             this.pnlHeader.SuspendLayout();
             this.grpSmsSection.SuspendLayout();
+            this.grpSendMode.SuspendLayout();
             this.SuspendLayout();
 
             // pnlHeader
@@ -196,6 +204,65 @@
             this.btnSendSms.UseVisualStyleBackColor = false;
             this.btnSendSms.Click += new System.EventHandler(this.btnSendSms_Click);
 
+            // grpSendMode
+            this.grpSendMode.Controls.Add(this.rdoSendToCustomer);
+            this.grpSendMode.Controls.Add(this.rdoTesting);
+            this.grpSendMode.Controls.Add(this.lblTestNumber);
+            this.grpSendMode.Controls.Add(this.txtTestNumber);
+            this.grpSendMode.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
+            this.grpSendMode.ForeColor = System.Drawing.Color.FromArgb(13, 46, 97);
+            this.grpSendMode.Location = new System.Drawing.Point(15, 415);
+            this.grpSendMode.Name = "grpSendMode";
+            this.grpSendMode.Size = new System.Drawing.Size(960, 60);
+            this.grpSendMode.TabIndex = 14;
+            this.grpSendMode.TabStop = false;
+            this.grpSendMode.Text = "Send Mode";
+            this.grpSendMode.Visible = false;
+
+            // rdoSendToCustomer
+            this.rdoSendToCustomer.AutoSize = true;
+            this.rdoSendToCustomer.Checked = true;
+            this.rdoSendToCustomer.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular);
+            this.rdoSendToCustomer.ForeColor = System.Drawing.Color.Black;
+            this.rdoSendToCustomer.Location = new System.Drawing.Point(10, 25);
+            this.rdoSendToCustomer.Name = "rdoSendToCustomer";
+            this.rdoSendToCustomer.Size = new System.Drawing.Size(130, 19);
+            this.rdoSendToCustomer.TabIndex = 0;
+            this.rdoSendToCustomer.TabStop = true;
+            this.rdoSendToCustomer.Text = "Send to Customer";
+            this.rdoSendToCustomer.UseVisualStyleBackColor = true;
+            this.rdoSendToCustomer.CheckedChanged += new System.EventHandler(this.rdoSendMode_CheckedChanged);
+
+            // rdoTesting
+            this.rdoTesting.AutoSize = true;
+            this.rdoTesting.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular);
+            this.rdoTesting.ForeColor = System.Drawing.Color.Black;
+            this.rdoTesting.Location = new System.Drawing.Point(160, 25);
+            this.rdoTesting.Name = "rdoTesting";
+            this.rdoTesting.Size = new System.Drawing.Size(70, 19);
+            this.rdoTesting.TabIndex = 1;
+            this.rdoTesting.Text = "Testing";
+            this.rdoTesting.UseVisualStyleBackColor = true;
+            this.rdoTesting.CheckedChanged += new System.EventHandler(this.rdoSendMode_CheckedChanged);
+
+            // lblTestNumber
+            this.lblTestNumber.AutoSize = true;
+            this.lblTestNumber.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular);
+            this.lblTestNumber.ForeColor = System.Drawing.Color.Black;
+            this.lblTestNumber.Location = new System.Drawing.Point(250, 27);
+            this.lblTestNumber.Name = "lblTestNumber";
+            this.lblTestNumber.TabIndex = 2;
+            this.lblTestNumber.Text = "Test Number:";
+            this.lblTestNumber.Visible = false;
+
+            // txtTestNumber
+            this.txtTestNumber.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
+            this.txtTestNumber.Location = new System.Drawing.Point(345, 24);
+            this.txtTestNumber.Name = "txtTestNumber";
+            this.txtTestNumber.Size = new System.Drawing.Size(200, 21);
+            this.txtTestNumber.TabIndex = 3;
+            this.txtTestNumber.Visible = false;
+
             // btnBack
             this.btnBack.BackColor = System.Drawing.Color.FromArgb(192, 0, 0);
             this.btnBack.Cursor = System.Windows.Forms.Cursors.Hand;
@@ -203,7 +270,7 @@
             this.btnBack.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnBack.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnBack.ForeColor = System.Drawing.Color.White;
-            this.btnBack.Location = new System.Drawing.Point(15, 425);
+            this.btnBack.Location = new System.Drawing.Point(15, 490);
             this.btnBack.Name = "btnBack";
             this.btnBack.Size = new System.Drawing.Size(100, 33);
             this.btnBack.TabIndex = 7;
@@ -218,7 +285,7 @@
             this.btnClose.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnClose.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnClose.ForeColor = System.Drawing.Color.White;
-            this.btnClose.Location = new System.Drawing.Point(125, 425);
+            this.btnClose.Location = new System.Drawing.Point(125, 490);
             this.btnClose.Name = "btnClose";
             this.btnClose.Size = new System.Drawing.Size(100, 33);
             this.btnClose.TabIndex = 8;
@@ -230,7 +297,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(240, 240, 240);
-            this.ClientSize = new System.Drawing.Size(1000, 480);
+            this.ClientSize = new System.Drawing.Size(1000, 540);
             this.Controls.Add(this.pnlHeader);
             this.Controls.Add(this.lblAccountNumber);
             this.Controls.Add(this.txtAccountNumber);
@@ -242,6 +309,7 @@
             this.Controls.Add(this.lblAlias);
             this.Controls.Add(this.cmbAlias);
             this.Controls.Add(this.grpSmsSection);
+            this.Controls.Add(this.grpSendMode);
             this.Controls.Add(this.btnBack);
             this.Controls.Add(this.btnClose);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
@@ -254,6 +322,8 @@
             this.pnlHeader.PerformLayout();
             this.grpSmsSection.ResumeLayout(false);
             this.grpSmsSection.PerformLayout();
+            this.grpSendMode.ResumeLayout(false);
+            this.grpSendMode.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
         }
@@ -274,6 +344,11 @@
         private System.Windows.Forms.Label lblSmsBody;
         private System.Windows.Forms.RichTextBox txtSmsBody;
         private System.Windows.Forms.Button btnSendSms;
+        private System.Windows.Forms.GroupBox grpSendMode;
+        private System.Windows.Forms.RadioButton rdoSendToCustomer;
+        private System.Windows.Forms.RadioButton rdoTesting;
+        private System.Windows.Forms.Label lblTestNumber;
+        private System.Windows.Forms.TextBox txtTestNumber;
         private System.Windows.Forms.Button btnBack;
         private System.Windows.Forms.Button btnClose;
     }

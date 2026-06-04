@@ -6,143 +6,162 @@ using System.Windows.Forms;
 namespace EmailTool
 {
     /// <summary>
-    /// A circular pie-chart style progress control that mimics the blue pie animation.
-    /// Set Value (0–100) to update the filled arc. Call StartAnimation() / StopAnimation()
-    /// for indeterminate spinning mode when no real progress value is available.
+    /// Pie-chart style progress indicator used by Form3 (and optionally Form1/Form2).
+    ///   • Indeterminate mode  → a coloured arc sweeps continuously (spinning).
+    ///   • Determinate mode    → fills a solid arc to <see cref="Value"/> percent
+    ///                           and draws the percentage string in the centre.
     /// </summary>
     public class PieProgressControl : Control
     {
-        // ── Public properties ────────────────────────────────────────────────
-        private int _value = 0;
-        public int Value
-        {
-            get => _value;
-            set
-            {
-                _value = Math.Max(0, Math.Min(100, value));
-                Invalidate();
-            }
-        }
-
-        private bool _showPercentText = true;
-        public bool ShowPercentText
-        {
-            get => _showPercentText;
-            set { _showPercentText = value; Invalidate(); }
-        }
-
-        // Dark navy background of the pie disc
+        // ── designer-visible colours ──────────────────────────────────
         private Color _backCircleColor = Color.FromArgb(0, 0, 180);
+        private Color _progressColor = Color.FromArgb(100, 160, 255);
+        private Color _textColor = Color.White;
+
         public Color BackCircleColor
         {
             get => _backCircleColor;
             set { _backCircleColor = value; Invalidate(); }
         }
 
-        // Light blue slice that shows elapsed progress
-        private Color _progressColor = Color.FromArgb(100, 160, 255);
         public Color ProgressColor
         {
             get => _progressColor;
             set { _progressColor = value; Invalidate(); }
         }
 
-        // ── Animation (indeterminate mode) ───────────────────────────────────
-        private Timer _animTimer;
-        private float _animAngle = 0f;
+        // ── state ─────────────────────────────────────────────────────
+        private int _value = 0;
+        private bool _showPercentText = true;
         private bool _isAnimating = false;
+
+        public int Value
+        {
+            get => _value;
+            set { _value = Math.Max(0, Math.Min(100, value)); if (!_isAnimating) Invalidate(); }
+        }
+
+        public bool ShowPercentText
+        {
+            get => _showPercentText;
+            set { _showPercentText = value; Invalidate(); }
+        }
+
+        // ── animation internals ───────────────────────────────────────
+        private readonly System.Windows.Forms.Timer _timer;
+        private float _sweepAngle = 90f;
+        private float _startAngle = -90f;
+        private const float SpinStep = 6f;   // degrees per tick (~30 ms)
+
+        // ── public API ────────────────────────────────────────────────
+
+        /// <summary>Start indeterminate spinning animation.</summary>
+        public void StartAnimation()
+        {
+            _isAnimating = true;
+            _sweepAngle = 90f;
+            _startAngle = -90f;
+            _showPercentText = false;
+            _timer.Start();
+        }
+
+        /// <summary>Stop spinning; switches to determinate (arc + % text) rendering.</summary>
+        public void StopAnimation()
+        {
+            _timer.Stop();
+            _isAnimating = false;
+            Invalidate();
+        }
+
+        // ── constructor ───────────────────────────────────────────────
 
         public PieProgressControl()
         {
-            SetStyle(ControlStyles.UserPaint |
-                     ControlStyles.AllPaintingInWmPaint |
+            DoubleBuffered = true;
+            SetStyle(ControlStyles.ResizeRedraw |
                      ControlStyles.OptimizedDoubleBuffer |
-                     ControlStyles.ResizeRedraw |
-                     ControlStyles.SupportsTransparentBackColor, true);
-            BackColor = Color.Transparent;
-            Size = new Size(60, 60);
+                     ControlStyles.AllPaintingInWmPaint |
+                     ControlStyles.UserPaint, true);
 
-            _animTimer = new Timer { Interval = 30 };
-            _animTimer.Tick += (s, e) =>
+            Size = new Size(151, 152);
+
+            _timer = new System.Windows.Forms.Timer { Interval = 30 };
+            _timer.Tick += (s, e) =>
             {
-                _animAngle = (_animAngle + 6f) % 360f;
+                _startAngle = (_startAngle + SpinStep) % 360f;
+                // sweep pulses between 60° and 270°
+                _sweepAngle = 180f + 90f * (float)Math.Sin((_startAngle * Math.PI) / 180.0);
                 Invalidate();
             };
         }
 
-        /// <summary>Spin the pie indefinitely (indeterminate mode).</summary>
-        public void StartAnimation()
-        {
-            _isAnimating = true;
-            _animTimer.Start();
-        }
-
-        /// <summary>Stop spinning. The control will render the current Value.</summary>
-        public void StopAnimation()
-        {
-            _isAnimating = false;
-            _animTimer.Stop();
-            Invalidate();
-        }
+        // ── painting ──────────────────────────────────────────────────
 
         protected override void OnPaint(PaintEventArgs e)
         {
             base.OnPaint(e);
             Graphics g = e.Graphics;
             g.SmoothingMode = SmoothingMode.AntiAlias;
-            g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
 
-            int size = Math.Min(Width, Height) - 4;
-            int x = (Width - size) / 2;
-            int y = (Height - size) / 2;
-            Rectangle rect = new Rectangle(x, y, size, size);
+            int pad = 4;
+            var rect = new RectangleF(pad, pad, Width - pad * 2, Height - pad * 2);
 
-            // ── 1. Dark blue filled disc (background) ────────────────────────
-            using (SolidBrush bg = new SolidBrush(_backCircleColor))
-                g.FillEllipse(bg, rect);
+            // background circle
+            using (var bgBrush = new SolidBrush(_backCircleColor))
+                g.FillEllipse(bgBrush, rect);
 
-            // ── 2. Light blue progress slice ─────────────────────────────────
-            float startAngle, sweepAngle;
-            if (_isAnimating)
+            // arc / fill
+            using (var fillBrush = new SolidBrush(_progressColor))
             {
-                // Indeterminate: a fixed 60° arc that rotates
-                startAngle = _animAngle - 270f;  // top of circle = -90°
-                sweepAngle = 60f;
-            }
-            else
-            {
-                // Determinate: arc from top, clockwise
-                startAngle = -90f;
-                sweepAngle = 360f * _value / 100f;
-            }
-
-            if (sweepAngle > 0)
-            {
-                using (SolidBrush prog = new SolidBrush(_progressColor))
-                    g.FillPie(prog, rect, startAngle, sweepAngle);
+                if (_isAnimating)
+                {
+                    // indeterminate: spinning arc
+                    g.FillPie(fillBrush, rect.X, rect.Y, rect.Width, rect.Height,
+                              _startAngle, _sweepAngle);
+                }
+                else
+                {
+                    // determinate: solid arc proportional to Value
+                    float sweep = (_value / 100f) * 360f;
+                    if (sweep > 0f)
+                        g.FillPie(fillBrush, rect.X, rect.Y, rect.Width, rect.Height,
+                                  -90f, sweep);
+                }
             }
 
-            // ── 3. Thin circle border ─────────────────────────────────────────
-            using (Pen border = new Pen(Color.FromArgb(60, 80, 160), 1.5f))
-                g.DrawEllipse(border, rect);
-
-            // ── 4. Percentage text ────────────────────────────────────────────
-            if (_showPercentText && !_isAnimating)
+            // percentage text
+            if (!_isAnimating && _showPercentText)
             {
-                string text = _value + "%";
-                Font f = new Font("Segoe UI", size * 0.18f, FontStyle.Bold, GraphicsUnit.Pixel);
-                SizeF ts = g.MeasureString(text, f);
-                PointF pt = new PointF(
-                    x + (size - ts.Width) / 2f,
-                    y + (size - ts.Height) / 2f);
-                g.DrawString(text, f, Brushes.White, pt);
-                f.Dispose();
+                string txt = $"{_value}%";
+                using (var font = new Font("Segoe UI", Math.Max(8f, Width * 0.14f),
+                                            FontStyle.Bold, GraphicsUnit.Pixel))
+                using (var brush = new SolidBrush(_textColor))
+                {
+                    SizeF sz = g.MeasureString(txt, font);
+                    g.DrawString(txt, font, brush,
+                        (Width - sz.Width) / 2f,
+                        (Height - sz.Height) / 2f);
+                }
+            }
+            else if (!_isAnimating && !_showPercentText && _value == 0)
+            {
+                // idle: show dimmed "0%"
+                string txt = "0%";
+                using (var font = new Font("Segoe UI", Math.Max(8f, Width * 0.14f),
+                                            FontStyle.Bold, GraphicsUnit.Pixel))
+                using (var brush = new SolidBrush(Color.FromArgb(160, 255, 255, 255)))
+                {
+                    SizeF sz = g.MeasureString(txt, font);
+                    g.DrawString(txt, font, brush,
+                        (Width - sz.Width) / 2f,
+                        (Height - sz.Height) / 2f);
+                }
             }
         }
 
         protected override void Dispose(bool disposing)
         {
-            if (disposing) _animTimer?.Dispose();
+            if (disposing) _timer?.Dispose();
             base.Dispose(disposing);
         }
     }

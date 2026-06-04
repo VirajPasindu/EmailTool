@@ -564,12 +564,11 @@ namespace BulkBillApp
             // pieProgress
             // 
             this.pieProgress.BackCircleColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(180)))));
-            this.pieProgress.BackColor = System.Drawing.Color.Transparent;
-            this.pieProgress.Location = new System.Drawing.Point(774, 602);
+            this.pieProgress.Location = new System.Drawing.Point(807, 592);
             this.pieProgress.Name = "pieProgress";
             this.pieProgress.ProgressColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(160)))), ((int)(((byte)(255)))));
             this.pieProgress.ShowPercentText = false;
-            this.pieProgress.Size = new System.Drawing.Size(221, 150);
+            this.pieProgress.Size = new System.Drawing.Size(176, 170);
             this.pieProgress.TabIndex = 99;
             this.pieProgress.Value = 0;
             // 
