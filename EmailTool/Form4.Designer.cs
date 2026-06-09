@@ -29,6 +29,7 @@ namespace EmailTool
             this.cmbAlias = new System.Windows.Forms.ComboBox();
             this.grpSmsSection = new System.Windows.Forms.GroupBox();
             this.lblSmsBody = new System.Windows.Forms.Label();
+            this.richToolbar = new EmailTool.RichTextToolbar();
             this.txtSmsBody = new System.Windows.Forms.RichTextBox();
             this.btnSendSms = new System.Windows.Forms.Button();
             this.grpSendMode = new System.Windows.Forms.GroupBox();
@@ -158,15 +159,16 @@ namespace EmailTool
             this.cmbAlias.TabIndex = 13;
             this.cmbAlias.Visible = false;
 
-            // grpSmsSection
+            // grpSmsSection  (height increased by 34px to accommodate toolbar: 160 -> 194)
             this.grpSmsSection.Controls.Add(this.lblSmsBody);
+            this.grpSmsSection.Controls.Add(this.richToolbar);
             this.grpSmsSection.Controls.Add(this.txtSmsBody);
             this.grpSmsSection.Controls.Add(this.btnSendSms);
             this.grpSmsSection.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
             this.grpSmsSection.ForeColor = System.Drawing.Color.FromArgb(13, 46, 97);
             this.grpSmsSection.Location = new System.Drawing.Point(15, 245);
             this.grpSmsSection.Name = "grpSmsSection";
-            this.grpSmsSection.Size = new System.Drawing.Size(960, 160);
+            this.grpSmsSection.Size = new System.Drawing.Size(960, 194);
             this.grpSmsSection.TabIndex = 6;
             this.grpSmsSection.TabStop = false;
             this.grpSmsSection.Text = "SMS Message";
@@ -180,23 +182,30 @@ namespace EmailTool
             this.lblSmsBody.TabIndex = 0;
             this.lblSmsBody.Text = "Message Body:";
 
-            // txtSmsBody
+            // richToolbar  (sits just below lblSmsBody, above txtSmsBody)
+            this.richToolbar.Location = new System.Drawing.Point(110, 22);
+            this.richToolbar.Width = 830;
+            this.richToolbar.Height = 32;
+            this.richToolbar.Name = "richToolbar";
+            this.richToolbar.TabIndex = 10;
+
+            // txtSmsBody  (pushed down 34px — was Y=22, now Y=56)
             this.txtSmsBody.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
-            this.txtSmsBody.Location = new System.Drawing.Point(110, 22);
+            this.txtSmsBody.Location = new System.Drawing.Point(110, 56);
             this.txtSmsBody.Name = "txtSmsBody";
             this.txtSmsBody.ScrollBars = System.Windows.Forms.RichTextBoxScrollBars.Vertical;
             this.txtSmsBody.Size = new System.Drawing.Size(830, 85);
             this.txtSmsBody.TabIndex = 1;
             this.txtSmsBody.Text = "";
 
-            // btnSendSms
+            // btnSendSms  (pushed down 34px — was Y=118, now Y=152)
             this.btnSendSms.BackColor = System.Drawing.Color.FromArgb(13, 46, 97);
             this.btnSendSms.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnSendSms.FlatAppearance.BorderSize = 0;
             this.btnSendSms.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSendSms.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnSendSms.ForeColor = System.Drawing.Color.White;
-            this.btnSendSms.Location = new System.Drawing.Point(110, 118);
+            this.btnSendSms.Location = new System.Drawing.Point(110, 152);
             this.btnSendSms.Name = "btnSendSms";
             this.btnSendSms.Size = new System.Drawing.Size(130, 33);
             this.btnSendSms.TabIndex = 2;
@@ -204,14 +213,14 @@ namespace EmailTool
             this.btnSendSms.UseVisualStyleBackColor = false;
             this.btnSendSms.Click += new System.EventHandler(this.btnSendSms_Click);
 
-            // grpSendMode
+            // grpSendMode  (shifted down 34px — was Y=415, now Y=449)
             this.grpSendMode.Controls.Add(this.rdoSendToCustomer);
             this.grpSendMode.Controls.Add(this.rdoTesting);
             this.grpSendMode.Controls.Add(this.lblTestNumber);
             this.grpSendMode.Controls.Add(this.txtTestNumber);
             this.grpSendMode.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
             this.grpSendMode.ForeColor = System.Drawing.Color.FromArgb(13, 46, 97);
-            this.grpSendMode.Location = new System.Drawing.Point(15, 415);
+            this.grpSendMode.Location = new System.Drawing.Point(15, 449);
             this.grpSendMode.Name = "grpSendMode";
             this.grpSendMode.Size = new System.Drawing.Size(960, 60);
             this.grpSendMode.TabIndex = 14;
@@ -263,14 +272,14 @@ namespace EmailTool
             this.txtTestNumber.TabIndex = 3;
             this.txtTestNumber.Visible = false;
 
-            // btnBack
+            // btnBack  (shifted down 34px — was Y=490, now Y=524)
             this.btnBack.BackColor = System.Drawing.Color.FromArgb(192, 0, 0);
             this.btnBack.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnBack.FlatAppearance.BorderSize = 0;
             this.btnBack.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnBack.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnBack.ForeColor = System.Drawing.Color.White;
-            this.btnBack.Location = new System.Drawing.Point(15, 490);
+            this.btnBack.Location = new System.Drawing.Point(15, 524);
             this.btnBack.Name = "btnBack";
             this.btnBack.Size = new System.Drawing.Size(100, 33);
             this.btnBack.TabIndex = 7;
@@ -278,14 +287,14 @@ namespace EmailTool
             this.btnBack.UseVisualStyleBackColor = false;
             this.btnBack.Click += new System.EventHandler(this.btnBack_Click);
 
-            // btnClose
+            // btnClose  (shifted down 34px — was Y=490, now Y=524)
             this.btnClose.BackColor = System.Drawing.Color.FromArgb(64, 64, 64);
             this.btnClose.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnClose.FlatAppearance.BorderSize = 0;
             this.btnClose.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnClose.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnClose.ForeColor = System.Drawing.Color.White;
-            this.btnClose.Location = new System.Drawing.Point(125, 490);
+            this.btnClose.Location = new System.Drawing.Point(125, 524);
             this.btnClose.Name = "btnClose";
             this.btnClose.Size = new System.Drawing.Size(100, 33);
             this.btnClose.TabIndex = 8;
@@ -293,11 +302,11 @@ namespace EmailTool
             this.btnClose.UseVisualStyleBackColor = false;
             this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
 
-            // Form4
+            // Form4  (height increased by 34px — was 540, now 574)
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(240, 240, 240);
-            this.ClientSize = new System.Drawing.Size(1000, 540);
+            this.ClientSize = new System.Drawing.Size(1000, 574);
             this.Controls.Add(this.pnlHeader);
             this.Controls.Add(this.lblAccountNumber);
             this.Controls.Add(this.txtAccountNumber);
@@ -342,6 +351,7 @@ namespace EmailTool
         private System.Windows.Forms.ComboBox cmbAlias;
         private System.Windows.Forms.GroupBox grpSmsSection;
         private System.Windows.Forms.Label lblSmsBody;
+        private RichTextToolbar richToolbar;
         private System.Windows.Forms.RichTextBox txtSmsBody;
         private System.Windows.Forms.Button btnSendSms;
         private System.Windows.Forms.GroupBox grpSendMode;

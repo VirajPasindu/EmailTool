@@ -424,7 +424,7 @@ namespace BulkBillApp
             this.lblStatus.AutoSize = true;
             this.lblStatus.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.lblStatus.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(100)))), ((int)(((byte)(180)))));
-            this.lblStatus.Location = new System.Drawing.Point(837, 658);
+            this.lblStatus.Location = new System.Drawing.Point(922, 738);
             this.lblStatus.Name = "lblStatus";
             this.lblStatus.Size = new System.Drawing.Size(61, 15);
             this.lblStatus.TabIndex = 29;
@@ -564,7 +564,7 @@ namespace BulkBillApp
             // pieProgress
             // 
             this.pieProgress.BackCircleColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(180)))));
-            this.pieProgress.Location = new System.Drawing.Point(807, 592);
+            this.pieProgress.Location = new System.Drawing.Point(819, 599);
             this.pieProgress.Name = "pieProgress";
             this.pieProgress.ProgressColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(160)))), ((int)(((byte)(255)))));
             this.pieProgress.ShowPercentText = false;

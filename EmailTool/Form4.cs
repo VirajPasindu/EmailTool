@@ -24,6 +24,9 @@ namespace EmailTool
         public Form4()
         {
             InitializeComponent();
+
+            // ── Wire toolbar to the SMS body RichTextBox ──────────
+            richToolbar.AttachTo(txtSmsBody);
         }
 
         // =============================================
@@ -213,7 +216,6 @@ namespace EmailTool
             {
                 targetMobile = cmbMobileNumbers.SelectedItem.ToString();
             }
-            // ───────────────────────────────────────────────────────
 
             string selectedAlias = cmbAlias.SelectedItem.ToString();
             string accountNumber = txtAccountNumber.Text.Trim();

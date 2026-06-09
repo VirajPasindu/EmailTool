@@ -17,9 +17,6 @@ using System.Windows.Forms;
 
 namespace EmailTool
 {
-    // PieProgressControl lives in PieProgressControl.cs — NOT here.
-    // Form3.Designer.cs declares the pieProgress field; no duplicate needed.
-
     public partial class Form3 : Form
     {
         private const string AreasApiUrl = "http://10.128.1.227:5010/api/BulkEmail/areas";
@@ -36,11 +33,13 @@ namespace EmailTool
         private List<CustomerEmail> selectedCustomers = new List<CustomerEmail>();
         private bool isLoadingSelections;
 
-        // pieProgress is declared in Form3.Designer.cs as PieProgressControl — no redeclaration here.
-
         public Form3()
         {
-            InitializeComponent();          // Designer creates & places pieProgress
+            InitializeComponent();
+
+            // ── Wire toolbar to the message body RichTextBox ──────────────────
+            richToolbar.AttachTo(txtBody);
+
             this.Text = "EDL - Adhoc Email Sender";
             SetupNLog();
 
@@ -94,7 +93,6 @@ namespace EmailTool
 
         // ── PIE HELPERS ───────────────────────────────────────────────────────
 
-        /// <summary>Call when a long operation starts — pie spins freely (indeterminate).</summary>
         public void StartLoadingAnimation()
         {
             pieProgress.Value = 0;
@@ -103,7 +101,6 @@ namespace EmailTool
             pieProgress.StartAnimation();
         }
 
-        /// <summary>Call when operation finishes — stops spinning, keeps final % visible.</summary>
         public void StopLoadingAnimation()
         {
             pieProgress.StopAnimation();
@@ -285,7 +282,6 @@ namespace EmailTool
 
         private async void BtnSend_Click(object sender, EventArgs e)
         {
-            // 1. Validations
             if (string.IsNullOrWhiteSpace(attachmentFolder) || !Directory.Exists(attachmentFolder))
             {
                 MessageBox.Show("Please browse and select the bill PDF folder.");
@@ -297,12 +293,11 @@ namespace EmailTool
                 return;
             }
 
-            // 2. UI start state — disable send button, start spinning pie
             btnSend.Enabled = false;
             lblProgressStatus.Visible = true;
             lblProgressStatus.ForeColor = System.Drawing.Color.Blue;
             lblProgressStatus.Text = "Preparing batch and fetching mail configuration...";
-            StartLoadingAnimation();       // ← pie starts spinning
+            StartLoadingAnimation();
 
             SetupNLog(textBox3.Text.Trim());
 
@@ -330,7 +325,6 @@ namespace EmailTool
                 .GroupBy(c => c.AccountNumber)
                 .ToDictionary(g => g.Key, g => g.First().Email);
 
-            // 3. Batch variables
             int successCount = 0;
             int failedCount = 0;
             int processedCount = 0;
@@ -346,7 +340,6 @@ namespace EmailTool
 
             UpdateProgress(0, totalPdfCount);
 
-            // 4. Processing loop
             foreach (var pdfFile in pdfFiles)
             {
                 lblProgressStatus.Text = $"Processing: {processedCount + 1} / {totalPdfCount} emails. Please wait...";
@@ -421,18 +414,15 @@ namespace EmailTool
                 }
 
                 processedCount++;
-
-                // ── Update pie with real % after each email ───────────────────
                 UpdateProgress(processedCount, totalPdfCount);
             }
 
-            // 5. UI end state
             DateTime batchFinishedAt = DateTime.Now;
             TimeSpan totalDuration = batchFinishedAt - batchStartedAt;
 
-            StopLoadingAnimation();            // ← pie stops spinning
+            StopLoadingAnimation();
             pieProgress.ShowPercentText = true;
-            pieProgress.Value = 100; // snap to 100%
+            pieProgress.Value = 100;
 
             lblProgressStatus.ForeColor = System.Drawing.Color.Green;
             lblProgressStatus.Text = $"Finished! Sent: {successCount} | Failed: {failedCount}";
@@ -443,10 +433,6 @@ namespace EmailTool
 
         // ── UPDATE PROGRESS ───────────────────────────────────────────────────
 
-        /// <summary>
-        /// Switches the pie from indeterminate spin to a real percentage arc
-        /// and updates the status label.
-        /// </summary>
         private void UpdateProgress(int processed, int total)
         {
             int safeTotal = total > 0 ? total : 1;
@@ -534,7 +520,7 @@ namespace EmailTool
             {
                 using (MailMessage mail = new MailMessage("ebill@edl.lk", toEmail.Trim()))
                 {
-                    mail.Subject = "Submission of Document – EDL Lanka (Private) Limited";
+                    mail.Subject = "Submission of Document - EDL Lanka (Private) Limited";
 
                     StringBuilder sb = new StringBuilder();
                     sb.Append("<html><body><div style='font-family: Verdana, Geneva, sans-serif; font-size: 12px;'>");

@@ -24,9 +24,7 @@ namespace EmailTool
         private Button btnBrowse;
         private Button btnSend;
         private OpenFileDialog openFileDialog1;
-
-        // ── REMOVED: old linear progress bar ─────────────────────────────────
-        // private ProgressBar progressBar;
+        private RichTextToolbar richToolbar;
 
         protected override void Dispose(bool disposing)
         {
@@ -88,6 +86,7 @@ namespace EmailTool
             this.sep8 = new System.Windows.Forms.Panel();
             this.sep9 = new System.Windows.Forms.Panel();
             this.sep10 = new System.Windows.Forms.Panel();
+            this.richToolbar = new EmailTool.RichTextToolbar();
             this.pieProgress = new EmailTool.PieProgressControl();
             this.panelAttachment.SuspendLayout();
             this.pnlHeader.SuspendLayout();
@@ -153,7 +152,7 @@ namespace EmailTool
             this.lblBody.AutoSize = true;
             this.lblBody.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.lblBody.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(50)))), ((int)(((byte)(50)))));
-            this.lblBody.Location = new System.Drawing.Point(360, 381);
+            this.lblBody.Location = new System.Drawing.Point(360, 352);
             this.lblBody.Name = "lblBody";
             this.lblBody.Size = new System.Drawing.Size(86, 15);
             this.lblBody.TabIndex = 12;
@@ -175,7 +174,7 @@ namespace EmailTool
             this.lblProgressStatus.AutoSize = true;
             this.lblProgressStatus.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.lblProgressStatus.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(30)))), ((int)(((byte)(100)))), ((int)(((byte)(180)))));
-            this.lblProgressStatus.Location = new System.Drawing.Point(924, 650);
+            this.lblProgressStatus.Location = new System.Drawing.Point(948, 673);
             this.lblProgressStatus.Name = "lblProgressStatus";
             this.lblProgressStatus.Size = new System.Drawing.Size(61, 15);
             this.lblProgressStatus.TabIndex = 19;
@@ -208,15 +207,15 @@ namespace EmailTool
             this.txtSubject.Name = "txtSubject";
             this.txtSubject.Size = new System.Drawing.Size(885, 23);
             this.txtSubject.TabIndex = 11;
-            this.txtSubject.Text = "Submission of Document – EDL Lanka (Private) Limited";
+            this.txtSubject.Text = "Submission of Document - EDL Lanka (Private) Limited";
             // 
             // txtBody
             // 
             this.txtBody.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.txtBody.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.txtBody.Location = new System.Drawing.Point(460, 352);
+            this.txtBody.Location = new System.Drawing.Point(460, 387);
             this.txtBody.Name = "txtBody";
-            this.txtBody.Size = new System.Drawing.Size(525, 139);
+            this.txtBody.Size = new System.Drawing.Size(525, 120);
             this.txtBody.TabIndex = 13;
             this.txtBody.Text = "Dear Sir/Madam,\n\nPlease find the attached document containing the required inform" +
     "ation from EDL Lanka (Private) Limited for your reference.\n\nThank you \n\nBest reg" +
@@ -364,7 +363,7 @@ namespace EmailTool
             this.label5.AutoSize = true;
             this.label5.Font = new System.Drawing.Font("Segoe UI", 9F);
             this.label5.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(50)))), ((int)(((byte)(50)))), ((int)(((byte)(50)))));
-            this.label5.Location = new System.Drawing.Point(20, 514);
+            this.label5.Location = new System.Drawing.Point(21, 524);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(118, 15);
             this.label5.TabIndex = 29;
@@ -374,7 +373,7 @@ namespace EmailTool
             // 
             this.textBox3.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.textBox3.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.textBox3.Location = new System.Drawing.Point(380, 512);
+            this.textBox3.Location = new System.Drawing.Point(363, 522);
             this.textBox3.Name = "textBox3";
             this.textBox3.Size = new System.Drawing.Size(605, 23);
             this.textBox3.TabIndex = 31;
@@ -387,7 +386,7 @@ namespace EmailTool
             this.button2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button2.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.button2.ForeColor = System.Drawing.Color.White;
-            this.button2.Location = new System.Drawing.Point(197, 510);
+            this.button2.Location = new System.Drawing.Point(169, 517);
             this.button2.Name = "button2";
             this.button2.Size = new System.Drawing.Size(171, 29);
             this.button2.TabIndex = 32;
@@ -620,11 +619,17 @@ namespace EmailTool
             this.sep10.Size = new System.Drawing.Size(1009, 1);
             this.sep10.TabIndex = 10;
             // 
+            // richToolbar
+            // 
+            this.richToolbar.Location = new System.Drawing.Point(460, 346);
+            this.richToolbar.Name = "richToolbar";
+            this.richToolbar.Size = new System.Drawing.Size(525, 32);
+            this.richToolbar.TabIndex = 103;
+            // 
             // pieProgress
             // 
             this.pieProgress.BackCircleColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(180)))));
-            //this.pieProgress.BackColor = System.Drawing.Color.Transparent;
-            this.pieProgress.Location = new System.Drawing.Point(846, 585);
+            this.pieProgress.Location = new System.Drawing.Point(858, 585);
             this.pieProgress.Name = "pieProgress";
             this.pieProgress.ProgressColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(160)))), ((int)(((byte)(255)))));
             this.pieProgress.ShowPercentText = true;
@@ -637,6 +642,7 @@ namespace EmailTool
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
             this.ClientSize = new System.Drawing.Size(1009, 740);
             this.Controls.Add(this.pieProgress);
+            this.Controls.Add(this.richToolbar);
             this.Controls.Add(this.rbSendCustomer);
             this.Controls.Add(this.pnlHeader);
             this.Controls.Add(this.rbTesting);
